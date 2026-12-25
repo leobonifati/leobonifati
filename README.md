@@ -1,16 +1,13 @@
-## Hi there! 👋
+<img src="assets/horizon.svg" alt="desert horizon" width="100%">
 
-<!--
-**leobonifati/leobonifati** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<a href="https://leobonifati.vercel.app/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/terminal-light.svg">
+  <img src="assets/terminal-dark.svg" alt="leobonifati@dev: whoami. leobonifati. developer." width="100%">
+</picture></a>
 
-Here are some ideas to get you started:
+<p align="center">
+  <a href="https://buymeacoffee.com/auvryon"><img src="assets/support/bmc-button.png" alt="Buy me a coffee" height="44"></a>
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center"><sub><a href="https://leobonifati.vercel.app/">leobonifati.vercel.app</a> · <a href="https://x.com/auvryon">x.com/auvryon</a></sub></p>
