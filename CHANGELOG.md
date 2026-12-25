@@ -7,6 +7,18 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-25
+
+### Added
+
+- Catálogo actualizado con **Explode-Kanban v1.0.0** y **Explode-Links v1.0.0** (Applications), con portadas reales proporcionadas por el titular, estado **Available online** y botón **Launch App**.
+- Portadas optimizadas `assets/explode-kanban-cover.webp` (960×540, 34.538 B) y `assets/explode-links-cover.webp` (960×540, 38.544 B).
+- Descripciones, textos alternativos y contenido traducidos en ES/EN para los nuevos proyectos.
+
+### Changed
+
+- Versión del sitio actualizada a **v1.3.0** en el pie.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added
