@@ -7,6 +7,17 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- Catálogo actualizado con **rapidbox-flows v1.0.0** (Applications), portada real `assets/rapidbox-flows-cover.webp`, estado **Available online** y botón **Launch App** → https://rapidbox-flows.vercel.app/.
+- Portada optimizada `assets/rapidbox-flows-cover.webp` (960×540) derivada de la imagen proporcionada por el titular.
+
+### Changed
+
+- Versión del sitio actualizada a **v1.1.0** en el pie.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added
