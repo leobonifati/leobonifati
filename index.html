@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUVRYON | Creative Developer</title>
+
+<style>
+:root {
+  --bg: #0c0c0e;
+  --panel: #141417;
+  --border: #29292f;
+  --text: #f4f4f5;
+  --muted: #9696a3;
+  --accent: #a78bfa;
+  --green: #39d353;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0c0c0ee8;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.hero {
+  padding: 110px 0 80px;
+  position: relative;
+  background: radial-gradient(
+    ellipse at 70% 20%,
+    #8b5cf618,
+    transparent 65%
+  );
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; }
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 100px);
+  letter-spacing: -5px;
+  line-height: 1.1;
+  margin: 25px 0;
+  background: linear-gradient(120deg, #fff, #a78bfa);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 500;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 20px 0 30px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: #f4f4f5;
+  color: #111;
+  font-weight: 600;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+section {
+  padding: 35px 0 50px;
+}
+
+.section-title {
+  font-size: 24px;
+  margin-bottom: 8px;
+  letter-spacing: -.7px;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px;
+  transition: .3s;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: #a78bfa88;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px #0005;
+}
+
+.project-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: #202025;
+  border: 1px solid var(--border);
+  color: #bdbdc7;
+}
+
+.project-link {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.skill:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.github-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  background: #101012;
+}
+
+.graph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.graph-header button {
+  background: #242428;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 330px;
+  margin: 15px 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas:active { cursor: grabbing; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  color: var(--green);
+  font-size: 27px;
+  font-family: monospace;
+}
+
+.graph-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+}
+
+.socials a:hover { color: var(--accent); }
+
+.reveal {
+  animation: appear .8s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 65px 0; }
+  .nav-links { gap: 14px; }
+  canvas { height: 240px; }
+  h1 { letter-spacing: -2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#">AUVRYON</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Stack</a>
+      <a href="#activity">Activity</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <header class="hero reveal" id="about">
+
+    <div class="status">
+      <span class="dot"></span>
+      Available for creative projects
+    </div>
+
+    <h1>AUVRYON.</h1>
+
+    <h2>Creative Developer & Digital Artist</h2>
+
+    <p>
+      Exploring the intersection of technology,
+      artificial intelligence, digital art and
+      interactive experiences. Building things
+      that combine imagination with engineering.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">
+        Explore my work ↗
+      </a>
+      <a class="btn"
+         href="https://github.com/auvryon"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+
+  </header>
+
+  <section id="projects">
+
+    <h2 class="section-title">Featured Projects</h2>
+
+    <p class="section-desc">
+      A selection of creative and technical experiments.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="project-icon">🐆</div>
+        <h3>Black Panther</h3>
+        <p>
+          An immersive 3D action game featuring
+          procedural environments, dynamic obstacles
+          and real-time synthesized audio.
+        </p>
+        <div class="tags">
+          <span class="tag">Three.js</span>
+          <span class="tag">WebGL2</span>
+          <span class="tag">Web Audio</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/auvryon">
+          Explore GitHub ↗
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="project-icon">🎬</div>
+        <h3>Auvryon Video Factory</h3>
+        <p>
+          An experimental local AI-powered video
+          creation platform for automated visual
+          storytelling.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">FFmpeg</span>
+          <span class="tag">AI</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/auvryon">
+          Explore GitHub ↗
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="project-icon">🦇</div>
+        <h3>VAMPYRA</h3>
+        <p>
+          A dark gothic pop musical universe
+          combining atmospheric soundscapes,
+          visual art and digital storytelling.
+        </p>
+        <div class="tags">
+          <span class="tag">Music</span>
+          <span class="tag">Digital Art</span>
+          <span class="tag">Gothic</span>
+        </div>
+        <a class="project-link" href="#contact">
+          Learn more ↗
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="project-icon">🧠</div>
+        <h3>AI Laboratory</h3>
+        <p>
+          Experiments with local language models,
+          autonomous agents, automation and
+          open-source artificial intelligence.
+        </p>
+        <div class="tags">
+          <span class="tag">LLM</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Python</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/auvryon">
+          Explore GitHub ↗
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+
+    <h2 class="section-title">Tech Stack</h2>
+    <p class="section-desc">
+      Technologies I work and experiment with.
+    </p>
+
+    <div class="skills">
+      <span class="skill">Python</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">HTML5</span>
+      <span class="skill">CSS3</span>
+      <span class="skill">Three.js</span>
+      <span class="skill">Linux</span>
+      <span class="skill">Ansible</span>
+      <span class="skill">Docker</span>
+      <span class="skill">Kubernetes</span>
+      <span class="skill">OpenShift</span>
+      <span class="skill">Git</span>
+      <span class="skill">Artificial Intelligence</span>
+      <span class="skill">FastAPI</span>
+      <span class="skill">Vercel</span>
+    </div>
+
+  </section>
+
+  <section id="activity">
+
+    <h2 class="section-title">GitHub Activity</h2>
+
+    <p class="section-desc">
+      A visual representation of coding activity.
+    </p>
+
+    <div class="github-panel">
+
+      <div class="graph-header">
+        <span id="total"></span>
+        <button id="toggle">Switch to 2D</button>
+      </div>
+
+      <canvas id="graph"
+              aria-label="Illustrative contribution graph">
+      </canvas>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Year total</small>
+          <strong id="yearTotal">0</strong>
+        </div>
+        <div class="stat">
+          <small>Busiest day</small>
+          <strong id="bestDay">0</strong>
+        </div>
+        <div class="stat">
+          <small>Longest streak</small>
+          <strong id="longest">0</strong>
+        </div>
+        <div class="stat">
+          <small>Current streak</small>
+          <strong id="current">0</strong>
+        </div>
+      </div>
+
+      <p class="graph-note">
+        Demo data · Drag to change perspective ·
+        Double-click to reset
+      </p>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Let's connect.</h2>
+    <p class="section-desc">
+      Interested in technology, art or collaboration?
+    </p>
+    <a class="btn"
+       href="https://github.com/auvryon">
+      Find me on GitHub ↗
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> AUVRYON</span>
+    <div class="socials">
+      <a href="https://github.com/auvryon">GitHub</a>
+      <a href="#about">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const canvas = document.getElementById("graph");
+const ctx = canvas.getContext("2d");
+
+let mode3D = true;
+let angle = 0.65;
+let dragging = false;
+let lastX = 0;
+
+// Deterministic DEMO data, not real GitHub activity.
+const data = Array.from({ length: 365 }, (_, i) => {
+  const n = Math.abs(Math.sin(i * 12.9898) * 43758.5453);
+  const r = n - Math.floor(n);
+
+  return r < 0.38 ? 0 :
+    Math.floor(r * (i > 180 ? 25 : 9));
+});
+
+const total = data.reduce((a, b) => a + b, 0);
+let longest = 0;
+let streak = 0;
+
+for (const value of data) {
+  streak = value > 0 ? streak + 1 : 0;
+  longest = Math.max(longest, streak);
+}
+
+document.getElementById("total").textContent =
+  total.toLocaleString() + " contributions · Demo";
+
+document.getElementById("yearTotal").textContent =
+  total.toLocaleString();
+
+document.getElementById("bestDay").textContent =
+  Math.max(...data);
+
+document.getElementById("longest").textContent =
+  longest + "d";
+
+document.getElementById("current").textContent =
+  streak + "d";
+
+const colors = [
+  "#29292d",
+  "#0e4429",
+  "#006d32",
+  "#26a641",
+  "#39d353"
+];
+
+function colorFor(n) {
+  return colors[
+    n === 0 ? 0 :
+    n < 5 ? 1 :
+    n < 10 ? 2 :
+    n < 18 ? 3 : 4
+  ];
+}
+
+function polygon(points, color) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => {
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = "#101012";
+  ctx.lineWidth = 0.5;
+  ctx.stroke();
+}
+
+function render() {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const size = Math.min((width - 30) / 61, 13);
+
+  if (!mode3D) {
+    const gap = size + 2;
+    const cell = Math.min((width - 20) / 53 - 2, size);
+    const step = cell + 2;
+    const startY = (height - step * 7) / 2;
+
+    data.forEach((n, i) => {
+      const week = Math.floor(i / 7);
+      const day = i % 7;
+
+      ctx.fillStyle = colorFor(n);
+      ctx.fillRect(
+        10 + week * step,
+        startY + day * step,
+        cell,
+        cell
+      );
+    });
+
+    return;
+  }
+
+  const slope = angle * 0.55;
+  const originX = size * 8;
+  const originY = height * 0.23;
+
+  for (let week = 0; week < 53; week++) {
+    for (let day = 6; day >= 0; day--) {
+
+      const index = week * 7 + day;
+      if (index >= data.length) continue;
+
+      const n = data[index];
+      const x = originX + week * size - day * size * .8;
+      const y = originY + week * size * slope
+                + day * size * .43;
+
+      const s = size * .96;
+      const h = n * size * .23 + 1;
+
+      const a = [x, y - h];
+      const b = [x + s, y + s * slope - h];
+      const c = [x + s * .2,
+                 y + s * (slope + .43) - h];
+      const d = [x - s * .8, y + s * .43 - h];
+
+      polygon([
+        d, c,
+        [c[0], c[1] + h],
+        [d[0], d[1] + h]
+      ], n ? "#12652d" : "#222225");
+
+      polygon([
+        b, c,
+        [c[0], c[1] + h],
+        [b[0], b[1] + h]
+      ], n ? "#0b4824" : "#1c1c20");
+
+      polygon([a, b, c, d], colorFor(n));
+    }
+  }
+}
+
+document.getElementById("toggle")
+  .addEventListener("click", function () {
+    mode3D = !mode3D;
+    this.textContent = mode3D ?
+      "Switch to 2D" : "Switch to 3D";
+    render();
+  });
+
+canvas.addEventListener("pointerdown", e => {
+  dragging = true;
+  lastX = e.clientX;
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", e => {
+  if (!dragging || !mode3D) return;
+
+  angle = Math.max(
+    0.1,
+    Math.min(0.9, angle + (e.clientX - lastX) * .003)
+  );
+
+  lastX = e.clientX;
+  render();
+});
+
+canvas.addEventListener("pointerup", () => {
+  dragging = false;
+});
+
+canvas.addEventListener("pointercancel", () => {
+  dragging = false;
+});
+
+canvas.addEventListener("dblclick", () => {
+  angle = .65;
+  render();
+});
+
+window.addEventListener("resize", render);
+render();
+</script>
+
+</body>
+</html>
