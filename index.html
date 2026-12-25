@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUVRYON | Creative Developer</title>
+<meta name="description" content="Leonardo Bonifati - Technology, automation, artificial intelligence and creative development.">
+<title>LEOBONIFATI | Personal Portfolio</title>
 
 <style>
 :root {
@@ -23,7 +24,9 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
@@ -63,7 +66,7 @@ nav {
 
 .logo {
   font-weight: 800;
-  letter-spacing: 5px;
+  letter-spacing: 3px;
 }
 
 .nav-links {
@@ -73,7 +76,9 @@ nav {
   color: var(--muted);
 }
 
-.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover {
+  color: var(--accent);
+}
 
 .hero {
   padding: 110px 0 80px;
@@ -110,13 +115,15 @@ nav {
 }
 
 h1 {
-  font-size: clamp(48px, 9vw, 100px);
-  letter-spacing: -5px;
+  font-size: clamp(32px, 7.5vw, 85px);
+  letter-spacing: -3px;
   line-height: 1.1;
   margin: 25px 0;
   background: linear-gradient(120deg, #fff, #a78bfa);
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
+  overflow-wrap: anywhere;
 }
 
 .hero h2 {
@@ -158,6 +165,7 @@ h1 {
 
 section {
   padding: 35px 0 50px;
+  scroll-margin-top: 90px;
 }
 
 .section-title {
@@ -260,6 +268,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -281,7 +290,9 @@ canvas {
   touch-action: none;
 }
 
-canvas:active { cursor: grabbing; }
+canvas:active {
+  cursor: grabbing;
+}
 
 .stats {
   display: grid;
@@ -328,7 +339,9 @@ footer {
   gap: 20px;
 }
 
-.socials a:hover { color: var(--accent); }
+.socials a:hover {
+  color: var(--accent);
+}
 
 .reveal {
   animation: appear .8s ease both;
@@ -346,12 +359,29 @@ footer {
 }
 
 @media (max-width: 650px) {
-  .grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .hero { padding: 65px 0; }
-  .nav-links { gap: 14px; }
-  canvas { height: 240px; }
-  h1 { letter-spacing: -2px; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 65px 0;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  canvas {
+    height: 240px;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -368,7 +398,8 @@ footer {
 
 <nav>
   <div class="container nav-inner">
-    <a class="logo" href="#">AUVRYON</a>
+    <a class="logo" href="#">LEOBONIFATI</a>
+
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -384,26 +415,29 @@ footer {
 
     <div class="status">
       <span class="dot"></span>
-      Available for creative projects
+      Technology & Creative Innovation
     </div>
 
-    <h1>AUVRYON.</h1>
+    <h1>LEOBONIFATI.</h1>
 
-    <h2>Creative Developer & Digital Artist</h2>
+    <h2>Technology, Automation & Creative Development</h2>
 
     <p>
-      Exploring the intersection of technology,
-      artificial intelligence, digital art and
-      interactive experiences. Building things
-      that combine imagination with engineering.
+      Hi, I'm Leonardo Bonifati, from Buenos Aires,
+      Argentina. Passionate about technology,
+      infrastructure, automation, artificial intelligence,
+      digital art and interactive experiences.
+      Exploring new possibilities through creativity
+      and engineering.
     </p>
 
     <div class="actions">
       <a class="btn btn-primary" href="#projects">
         Explore my work ↗
       </a>
+
       <a class="btn"
-         href="https://github.com/auvryon"
+         href="https://github.com/leobonifati"
          target="_blank"
          rel="noopener noreferrer">
         GitHub ↗
@@ -424,76 +458,103 @@ footer {
 
       <article class="card">
         <div class="project-icon">🐆</div>
+
         <h3>Black Panther</h3>
+
         <p>
           An immersive 3D action game featuring
           procedural environments, dynamic obstacles
           and real-time synthesized audio.
         </p>
+
         <div class="tags">
           <span class="tag">Three.js</span>
           <span class="tag">WebGL2</span>
           <span class="tag">Web Audio</span>
         </div>
+
         <a class="project-link"
-           href="https://github.com/auvryon">
+           href="https://github.com/leobonifati"
+           target="_blank"
+           rel="noopener noreferrer">
           Explore GitHub ↗
         </a>
       </article>
 
       <article class="card">
         <div class="project-icon">🎬</div>
-        <h3>Auvryon Video Factory</h3>
+
+        <h3>AI Video Factory</h3>
+
         <p>
           An experimental local AI-powered video
           creation platform for automated visual
           storytelling.
         </p>
+
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">FastAPI</span>
           <span class="tag">FFmpeg</span>
           <span class="tag">AI</span>
         </div>
+
         <a class="project-link"
-           href="https://github.com/auvryon">
+           href="https://github.com/leobonifati"
+           target="_blank"
+           rel="noopener noreferrer">
           Explore GitHub ↗
         </a>
       </article>
 
       <article class="card">
-        <div class="project-icon">🦇</div>
-        <h3>VAMPYRA</h3>
+        <div class="project-icon">⚙️</div>
+
+        <h3>Automation & Infrastructure</h3>
+
         <p>
-          A dark gothic pop musical universe
-          combining atmospheric soundscapes,
-          visual art and digital storytelling.
+          Infrastructure automation, multicloud
+          environments, orchestration and
+          open-source technology experiments.
         </p>
+
         <div class="tags">
-          <span class="tag">Music</span>
-          <span class="tag">Digital Art</span>
-          <span class="tag">Gothic</span>
+          <span class="tag">Ansible</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Cloud</span>
+          <span class="tag">DevOps</span>
         </div>
-        <a class="project-link" href="#contact">
-          Learn more ↗
+
+        <a class="project-link"
+           href="https://github.com/leobonifati"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore GitHub ↗
         </a>
       </article>
 
       <article class="card">
         <div class="project-icon">🧠</div>
+
         <h3>AI Laboratory</h3>
+
         <p>
           Experiments with local language models,
           autonomous agents, automation and
           open-source artificial intelligence.
         </p>
+
         <div class="tags">
           <span class="tag">LLM</span>
           <span class="tag">Linux</span>
           <span class="tag">Python</span>
+          <span class="tag">AI Agents</span>
         </div>
+
         <a class="project-link"
-           href="https://github.com/auvryon">
+           href="https://github.com/leobonifati"
+           target="_blank"
+           rel="noopener noreferrer">
           Explore GitHub ↗
         </a>
       </article>
@@ -504,6 +565,7 @@ footer {
   <section id="skills">
 
     <h2 class="section-title">Tech Stack</h2>
+
     <p class="section-desc">
       Technologies I work and experiment with.
     </p>
@@ -514,11 +576,14 @@ footer {
       <span class="skill">HTML5</span>
       <span class="skill">CSS3</span>
       <span class="skill">Three.js</span>
+      <span class="skill">WebGL2</span>
       <span class="skill">Linux</span>
       <span class="skill">Ansible</span>
       <span class="skill">Docker</span>
       <span class="skill">Kubernetes</span>
       <span class="skill">OpenShift</span>
+      <span class="skill">VMware</span>
+      <span class="skill">MultiCloud</span>
       <span class="skill">Git</span>
       <span class="skill">Artificial Intelligence</span>
       <span class="skill">FastAPI</span>
@@ -532,7 +597,7 @@ footer {
     <h2 class="section-title">GitHub Activity</h2>
 
     <p class="section-desc">
-      A visual representation of coding activity.
+      An interactive visualization of coding activity.
     </p>
 
     <div class="github-panel">
@@ -543,26 +608,31 @@ footer {
       </div>
 
       <canvas id="graph"
-              aria-label="Illustrative contribution graph">
+              aria-label="Illustrative GitHub contribution graph">
       </canvas>
 
       <div class="stats">
+
         <div class="stat">
           <small>Year total</small>
           <strong id="yearTotal">0</strong>
         </div>
+
         <div class="stat">
           <small>Busiest day</small>
           <strong id="bestDay">0</strong>
         </div>
+
         <div class="stat">
           <small>Longest streak</small>
           <strong id="longest">0</strong>
         </div>
+
         <div class="stat">
           <small>Current streak</small>
           <strong id="current">0</strong>
         </div>
+
       </div>
 
       <p class="graph-note">
@@ -574,29 +644,52 @@ footer {
   </section>
 
   <section id="contact">
+
     <h2 class="section-title">Let's connect.</h2>
+
     <p class="section-desc">
-      Interested in technology, art or collaboration?
+      Interested in technology, innovation
+      or collaboration?
     </p>
+
     <a class="btn"
-       href="https://github.com/auvryon">
+       href="https://github.com/leobonifati"
+       target="_blank"
+       rel="noopener noreferrer">
       Find me on GitHub ↗
     </a>
+
   </section>
 
 </main>
 
 <footer>
+
   <div class="container footer-inner">
-    <span>© <span id="year"></span> AUVRYON</span>
+
+    <span>
+      © <span id="year"></span> Leonardo Bonifati
+      · Buenos Aires, Argentina
+    </span>
+
     <div class="socials">
-      <a href="https://github.com/auvryon">GitHub</a>
+
+      <a href="https://github.com/leobonifati"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub
+      </a>
+
       <a href="#about">Back to top ↑</a>
+
     </div>
+
   </div>
+
 </footer>
 
 <script>
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
@@ -608,22 +701,33 @@ let angle = 0.65;
 let dragging = false;
 let lastX = 0;
 
-// Deterministic DEMO data, not real GitHub activity.
+// DEMO DATA.
+// Replace with real GitHub API data in production.
+
 const data = Array.from({ length: 365 }, (_, i) => {
-  const n = Math.abs(Math.sin(i * 12.9898) * 43758.5453);
+
+  const n = Math.abs(
+    Math.sin(i * 12.9898) * 43758.5453
+  );
+
   const r = n - Math.floor(n);
 
-  return r < 0.38 ? 0 :
-    Math.floor(r * (i > 180 ? 25 : 9));
+  return r < 0.38
+    ? 0
+    : Math.floor(r * (i > 180 ? 25 : 9));
+
 });
 
 const total = data.reduce((a, b) => a + b, 0);
+
 let longest = 0;
 let streak = 0;
 
 for (const value of data) {
+
   streak = value > 0 ? streak + 1 : 0;
   longest = Math.max(longest, streak);
+
 }
 
 document.getElementById("total").textContent =
@@ -650,84 +754,133 @@ const colors = [
 ];
 
 function colorFor(n) {
+
   return colors[
     n === 0 ? 0 :
     n < 5 ? 1 :
     n < 10 ? 2 :
     n < 18 ? 3 : 4
   ];
+
 }
 
 function polygon(points, color) {
+
   ctx.beginPath();
+
   points.forEach(([x, y], i) => {
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    i === 0
+      ? ctx.moveTo(x, y)
+      : ctx.lineTo(x, y);
   });
+
   ctx.closePath();
   ctx.fillStyle = color;
   ctx.fill();
   ctx.strokeStyle = "#101012";
   ctx.lineWidth = 0.5;
   ctx.stroke();
+
 }
 
 function render() {
+
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const dpr = Math.min(
+    window.devicePixelRatio || 1, 2
+  );
 
   canvas.width = width * dpr;
   canvas.height = height * dpr;
+
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
-  const size = Math.min((width - 30) / 61, 13);
+  const size = Math.min(
+    (width - 30) / 61,
+    (height - 20) / 42,
+    13
+  );
 
   if (!mode3D) {
-    const gap = size + 2;
-    const cell = Math.min((width - 20) / 53 - 2, size);
-    const step = cell + 2;
+
+    const step = (width - 20) / 53;
+    const cell = Math.max(1, step - 2);
     const startY = (height - step * 7) / 2;
 
     data.forEach((n, i) => {
+
       const week = Math.floor(i / 7);
       const day = i % 7;
 
       ctx.fillStyle = colorFor(n);
+
       ctx.fillRect(
         10 + week * step,
         startY + day * step,
         cell,
         cell
       );
+
     });
 
     return;
+
   }
 
   const slope = angle * 0.55;
-  const originX = size * 8;
-  const originY = height * 0.23;
+
+  const graphWidth = size * 58;
+  const originX = (width - graphWidth) / 2 + size * 6;
+
+  const graphHeight = size * (
+    52 * slope + 7 * .43 + 7
+  );
+
+  const originY = Math.max(
+    size * 6,
+    (height - graphHeight) / 2 + size * 6
+  );
 
   for (let week = 0; week < 53; week++) {
-    for (let day = 6; day >= 0; day--) {
+
+    for (let day = 0; day < 7; day++) {
 
       const index = week * 7 + day;
+
       if (index >= data.length) continue;
 
       const n = data[index];
-      const x = originX + week * size - day * size * .8;
-      const y = originY + week * size * slope
-                + day * size * .43;
+
+      const x = originX
+        + week * size
+        - day * size * .8;
+
+      const y = originY
+        + week * size * slope
+        + day * size * .43;
 
       const s = size * .96;
       const h = n * size * .23 + 1;
 
       const a = [x, y - h];
-      const b = [x + s, y + s * slope - h];
-      const c = [x + s * .2,
-                 y + s * (slope + .43) - h];
-      const d = [x - s * .8, y + s * .43 - h];
+
+      const b = [
+        x + s,
+        y + s * slope - h
+      ];
+
+      const c = [
+        x + s * .2,
+        y + s * (slope + .43) - h
+      ];
+
+      const d = [
+        x - s * .8,
+        y + s * .43 - h
+      ];
 
       polygon([
         d, c,
@@ -742,34 +895,50 @@ function render() {
       ], n ? "#0b4824" : "#1c1c20");
 
       polygon([a, b, c, d], colorFor(n));
+
     }
+
   }
+
 }
 
 document.getElementById("toggle")
   .addEventListener("click", function () {
+
     mode3D = !mode3D;
-    this.textContent = mode3D ?
-      "Switch to 2D" : "Switch to 3D";
+
+    this.textContent = mode3D
+      ? "Switch to 2D"
+      : "Switch to 3D";
+
     render();
+
   });
 
 canvas.addEventListener("pointerdown", e => {
+
   dragging = true;
   lastX = e.clientX;
   canvas.setPointerCapture(e.pointerId);
+
 });
 
 canvas.addEventListener("pointermove", e => {
+
   if (!dragging || !mode3D) return;
 
   angle = Math.max(
     0.1,
-    Math.min(0.9, angle + (e.clientX - lastX) * .003)
+    Math.min(
+      0.9,
+      angle + (e.clientX - lastX) * .003
+    )
   );
 
   lastX = e.clientX;
+
   render();
+
 });
 
 canvas.addEventListener("pointerup", () => {
@@ -786,7 +955,9 @@ canvas.addEventListener("dblclick", () => {
 });
 
 window.addEventListener("resize", render);
+
 render();
+
 </script>
 
 </body>
