@@ -87,6 +87,44 @@ nav {
   color: var(--accent);
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--panel);
+}
+
+.lang-switch button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  line-height: 1.4;
+  transition: color .2s, background .2s;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.lang-switch button:hover:not([aria-pressed="true"]) {
+  color: var(--text);
+}
+
 .hero {
   padding: 100px 0 65px;
   background: radial-gradient(
@@ -103,11 +141,15 @@ nav {
 }
 
 .avatar {
-  width: 75px;
-  height: 75px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   border: 2px solid var(--border);
   object-fit: cover;
+  flex: none;
+  display: block;
+  background: var(--panel);
+  box-shadow: 0 0 0 5px #a78bfa14;
 }
 
 .status {
@@ -249,6 +291,7 @@ section {
 }
 
 #graph3d {
+  position: relative;
   width: 100%;
   height: 340px;
   overflow: hidden;
@@ -262,12 +305,44 @@ section {
 
 #graph2d {
   overflow-x: auto;
-  padding: 35px 0;
+  padding: 35px 0 20px;
 }
 
 #graph2d[hidden],
 #graph3d[hidden] {
   display: none;
+}
+
+.calendar-wrap {
+  width: max-content;
+  margin: auto;
+}
+
+.months {
+  position: relative;
+  height: 16px;
+  margin-bottom: 6px;
+}
+
+.month-label {
+  position: absolute;
+  top: 0;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
+  transform: translateX(-2px);
+}
+
+.month-label-3d {
+  color: var(--muted);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  user-select: none;
+  text-shadow: 0 1px 2px #000a;
 }
 
 .calendar {
@@ -277,7 +352,7 @@ section {
   grid-auto-columns: 12px;
   gap: 3px;
   width: max-content;
-  margin: auto;
+  margin: 0;
 }
 
 .day {
@@ -336,6 +411,12 @@ section {
   width: 11px;
   height: 11px;
   border-radius: 2px;
+}
+
+.legend span[data-i18n] {
+  width: auto;
+  height: auto;
+  border-radius: 0;
 }
 
 #graphStatus {
@@ -525,8 +606,23 @@ footer {
     padding: 60px 0;
   }
 
+  .nav-inner {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .nav-right {
+    gap: 10px;
+    justify-content: center;
+  }
+
   .nav-links {
     gap: 13px;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
   }
 
   .graph-wrap {
@@ -571,11 +667,20 @@ footer {
 
     <a class="logo" href="#">LEOBONIFATI</a>
 
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#activity">Activity</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Stack</a>
+    <div class="nav-right">
+
+      <div class="nav-links">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#activity" data-i18n="navActivity">Activity</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#skills" data-i18n="navStack">Stack</a>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      </div>
+
     </div>
 
   </div>
@@ -590,22 +695,25 @@ footer {
       <img
         id="avatar"
         class="avatar"
-        src="https://github.com/leobonifati.png?size=160"
-        alt="GitHub profile picture"
+        src="assets/avatar.webp"
+        alt="Leonardo Bonifati profile photo"
+        data-i18n-alt="avatarAlt"
+        width="120"
+        height="120"
       >
 
       <div class="status">
         <span class="dot"></span>
-        Technology & Creative Innovation
+        <span data-i18n="status">Technology &amp; Creative Innovation</span>
       </div>
 
     </div>
 
     <h1>LEOBONIFATI.</h1>
 
-    <h2>Technology, Automation & Creative Development</h2>
+    <h2 data-i18n="heroTitle">Technology, Automation &amp; Creative Development</h2>
 
-    <p>
+    <p data-i18n="heroText">
       Hi, I'm Leonardo Bonifati, from Buenos Aires,
       Argentina. Passionate about technology,
       infrastructure, automation, artificial intelligence,
@@ -616,7 +724,7 @@ footer {
 
     <div class="actions">
 
-      <a class="btn btn-primary" href="#projects">
+      <a class="btn btn-primary" href="#projects" data-i18n="exploreWork">
         Explore my work ↗
       </a>
 
@@ -633,9 +741,9 @@ footer {
 
   <section id="activity">
 
-    <h2 class="section-title">GitHub Activity</h2>
+    <h2 class="section-title" data-i18n="activityTitle">GitHub Activity</h2>
 
-    <p class="section-desc">
+    <p class="section-desc" data-i18n="activityDesc">
       Real contributions over the last year.
     </p>
 
@@ -643,7 +751,7 @@ footer {
 
       <div class="graph-header">
 
-        <span class="graph-title" id="total">
+        <span class="graph-title" id="total" data-i18n="graphTitle">
           GitHub Contributions
         </span>
 
@@ -657,7 +765,7 @@ footer {
             2D
           </button>
 
-          <button id="reset">
+          <button id="reset" data-i18n="reset">
             Reset
           </button>
 
@@ -665,7 +773,7 @@ footer {
 
       </div>
 
-      <div id="graphStatus">
+      <div id="graphStatus" data-i18n="loading">
         Loading GitHub contributions...
       </div>
 
@@ -674,7 +782,10 @@ footer {
         <div id="graph3d"></div>
 
         <div id="graph2d" hidden>
-          <div class="calendar" id="calendar"></div>
+          <div class="calendar-wrap">
+            <div class="months" id="months2d" aria-hidden="true"></div>
+            <div class="calendar" id="calendar"></div>
+          </div>
         </div>
 
         <div class="tooltip" id="tooltip" hidden></div>
@@ -682,40 +793,40 @@ footer {
       </div>
 
       <div class="legend">
-        Less
+        <span data-i18n="less">Less</span>
         <span style="background:#25252b"></span>
         <span style="background:#0e4429"></span>
         <span style="background:#006d32"></span>
         <span style="background:#26a641"></span>
         <span style="background:#39d353"></span>
-        More
+        <span data-i18n="more">More</span>
       </div>
 
       <div class="stats">
 
         <div class="stat">
-          <small>Year total</small>
+          <small data-i18n="totalYear">Year total</small>
           <strong id="yearTotal">—</strong>
         </div>
 
         <div class="stat">
-          <small>Busiest day</small>
+          <small data-i18n="busiestDay">Busiest day</small>
           <strong id="bestDay">—</strong>
         </div>
 
         <div class="stat">
-          <small>Longest streak</small>
+          <small data-i18n="longestStreak">Longest streak</small>
           <strong id="longest">—</strong>
         </div>
 
         <div class="stat">
-          <small>Current streak</small>
+          <small data-i18n="currentStreak">Current streak</small>
           <strong id="current">—</strong>
         </div>
 
       </div>
 
-      <p class="graph-note">
+      <p class="graph-note" data-i18n="graphNote">
         Drag to rotate · Scroll to zoom ·
         Right-click drag to pan · Hover for details
       </p>
@@ -728,33 +839,33 @@ footer {
 
   <section id="projects">
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="projectsTitle">
       Interactive Projects
     </h2>
 
-    <p class="section-desc">
+    <p class="section-desc" data-i18n="projectsDesc">
       Games, applications and technology experiments.
     </p>
 
     <div class="filters" id="filters">
 
-      <button class="filter active" data-filter="All">
+      <button class="filter active" data-filter="All" data-i18n="filterAll">
         All
       </button>
 
-      <button class="filter" data-filter="Games">
+      <button class="filter" data-filter="Games" data-i18n="filterGames">
         Games
       </button>
 
-      <button class="filter" data-filter="Applications">
+      <button class="filter" data-filter="Applications" data-i18n="filterApps">
         Applications
       </button>
 
-      <button class="filter" data-filter="AI">
+      <button class="filter" data-filter="AI" data-i18n="filterAI">
         Artificial Intelligence
       </button>
 
-      <button class="filter" data-filter="Automation">
+      <button class="filter" data-filter="Automation" data-i18n="filterAutomation">
         Automation
       </button>
 
@@ -766,9 +877,9 @@ footer {
 
   <section id="skills">
 
-    <h2 class="section-title">Tech Stack</h2>
+    <h2 class="section-title" data-i18n="stackTitle">Tech Stack</h2>
 
-    <p class="section-desc">
+    <p class="section-desc" data-i18n="stackDesc">
       Technologies I work and experiment with.
     </p>
 
@@ -788,7 +899,7 @@ footer {
       <span class="skill">VMware</span>
       <span class="skill">MultiCloud</span>
       <span class="skill">Git</span>
-      <span class="skill">Artificial Intelligence</span>
+      <span class="skill" data-i18n="skillAI">Artificial Intelligence</span>
       <span class="skill">FastAPI</span>
       <span class="skill">Vercel</span>
 
@@ -798,16 +909,17 @@ footer {
 
   <section id="contact">
 
-    <h2 class="section-title">Let's connect.</h2>
+    <h2 class="section-title" data-i18n="contactTitle">Let's connect.</h2>
 
-    <p class="section-desc">
+    <p class="section-desc" data-i18n="contactDesc">
       Interested in technology, innovation or collaboration?
     </p>
 
     <a class="btn"
        href="https://github.com/leobonifati"
        target="_blank"
-       rel="noopener noreferrer">
+       rel="noopener noreferrer"
+       data-i18n="contactCta">
       Find me on GitHub ↗
     </a>
 
@@ -821,16 +933,181 @@ footer {
 
     <span>
       © <span id="year"></span> Leonardo Bonifati
-      · Buenos Aires, Argentina · v1.1.0
+      · Buenos Aires, Argentina · v1.2.0
     </span>
 
-    <a href="#about">Back to top ↑</a>
+    <a href="#about" data-i18n="backTop">Back to top ↑</a>
 
   </div>
 
 </footer>
 
 <script>
+
+// ==========================================
+// LANGUAGE (ES / EN)
+// ==========================================
+
+const I18N = {
+  en: {
+    metaDescription: "Leonardo Bonifati - Technology, automation, artificial intelligence and creative development.",
+    pageTitle: "LEOBONIFATI | Personal Portfolio",
+    navAbout: "About",
+    navActivity: "Activity",
+    navProjects: "Projects",
+    navStack: "Stack",
+    avatarAlt: "Leonardo Bonifati profile photo",
+    status: "Technology & Creative Innovation",
+    heroTitle: "Technology, Automation & Creative Development",
+    heroText: "Hi, I'm Leonardo Bonifati, from Buenos Aires, Argentina. Passionate about technology, infrastructure, automation, artificial intelligence, digital art and interactive experiences. Exploring new possibilities through creativity and engineering.",
+    exploreWork: "Explore my work ↗",
+    activityTitle: "GitHub Activity",
+    activityDesc: "Real contributions over the last year.",
+    graphTitle: "GitHub Contributions",
+    reset: "Reset",
+    loading: "Loading GitHub contributions...",
+    less: "Less",
+    more: "More",
+    totalYear: "Year total",
+    busiestDay: "Busiest day",
+    longestStreak: "Longest streak",
+    currentStreak: "Current streak",
+    graphNote: "Drag to rotate · Scroll to zoom · Right-click drag to pan · Hover for details",
+    projectsTitle: "Interactive Projects",
+    projectsDesc: "Games, applications and technology experiments.",
+    filterAll: "All",
+    filterGames: "Games",
+    filterApps: "Applications",
+    filterAI: "Artificial Intelligence",
+    filterAutomation: "Automation",
+    stackTitle: "Tech Stack",
+    stackDesc: "Technologies I work and experiment with.",
+    skillAI: "Artificial Intelligence",
+    contactTitle: "Let's connect.",
+    contactDesc: "Interested in technology, innovation or collaboration?",
+    contactCta: "Find me on GitHub ↗",
+    backTop: "Back to top ↑",
+    statusOnline: "● Available online",
+    statusSoon: "○ Coming Soon",
+    actionPlay: "Play Game",
+    actionLaunch: "Launch App",
+    actionSoon: "Coming Soon",
+    contributionsInYear: "{n} contributions in the last year",
+    contributionCount: "{n} contributions",
+    updated: "Source: GitHub API · Updated: {date}",
+    loadError: "GitHub activity unavailable: {msg}",
+    threeUnavailable: "3D unavailable. Showing real GitHub data in 2D."
+  },
+  es: {
+    metaDescription: "Leonardo Bonifati - Tecnología, automatización, inteligencia artificial y desarrollo creativo.",
+    pageTitle: "LEOBONIFATI | Portfolio Personal",
+    navAbout: "Sobre mí",
+    navActivity: "Actividad",
+    navProjects: "Proyectos",
+    navStack: "Tecnologías",
+    avatarAlt: "Foto de perfil de Leonardo Bonifati",
+    status: "Tecnología e Innovación Creativa",
+    heroTitle: "Tecnología, Automatización y Desarrollo Creativo",
+    heroText: "Hola, soy Leonardo Bonifati, de Buenos Aires, Argentina. Apasionado por la tecnología, la infraestructura, la automatización, la inteligencia artificial, el arte digital y las experiencias interactivas. Explorando nuevas posibilidades a través de la creatividad y la ingeniería.",
+    exploreWork: "Explorar mi trabajo ↗",
+    activityTitle: "Actividad en GitHub",
+    activityDesc: "Contribuciones reales del último año.",
+    graphTitle: "Contribuciones de GitHub",
+    reset: "Reiniciar",
+    loading: "Cargando contribuciones de GitHub...",
+    less: "Menos",
+    more: "Más",
+    totalYear: "Total del año",
+    busiestDay: "Día más activo",
+    longestStreak: "Racha más larga",
+    currentStreak: "Racha actual",
+    graphNote: "Arrastra para rotar · Rueda para hacer zoom · Arrastra con clic derecho para desplazar · Pasa el cursor para ver detalles",
+    projectsTitle: "Proyectos Interactivos",
+    projectsDesc: "Juegos, aplicaciones y experimentos tecnológicos.",
+    filterAll: "Todos",
+    filterGames: "Juegos",
+    filterApps: "Aplicaciones",
+    filterAI: "Inteligencia Artificial",
+    filterAutomation: "Automatización",
+    stackTitle: "Tecnologías",
+    stackDesc: "Tecnologías con las que trabajo y experimento.",
+    skillAI: "Inteligencia Artificial",
+    contactTitle: "Conectemos.",
+    contactDesc: "¿Te interesa la tecnología, la innovación o colaborar?",
+    contactCta: "Encontrame en GitHub ↗",
+    backTop: "Volver arriba ↑",
+    statusOnline: "● Disponible en línea",
+    statusSoon: "○ Próximamente",
+    actionPlay: "Jugar",
+    actionLaunch: "Abrir App",
+    actionSoon: "Próximamente",
+    contributionsInYear: "{n} contribuciones en el último año",
+    contributionCount: "{n} contribuciones",
+    updated: "Fuente: API de GitHub · Actualizado: {date}",
+    loadError: "Actividad de GitHub no disponible: {msg}",
+    threeUnavailable: "3D no disponible. Mostrando datos reales de GitHub en 2D."
+  }
+};
+
+const LANG_STORAGE_KEY = "leobonifati-lang";
+const SUPPORTED_LANGS = ["en", "es"];
+let currentLang = (() => {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    return SUPPORTED_LANGS.includes(saved) ? saved : "en";
+  } catch (error) {
+    return "en";
+  }
+})();
+const languageListeners = [];
+
+function t(key, vars = {}) {
+  const dictionary = I18N[currentLang] || I18N.en;
+  const template = dictionary[key] ?? I18N.en[key] ?? key;
+  return template.replace(/\{(\w+)\}/g, (match, name) =>
+    Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match
+  );
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = currentLang;
+  document.title = t("pageTitle");
+
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription) {
+    metaDescription.setAttribute("content", t("metaDescription"));
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    element.textContent = t(element.dataset.i18n);
+  });
+
+  const avatar = document.getElementById("avatar");
+  if (avatar) {
+    avatar.alt = t("avatarAlt");
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    const active = button.dataset.lang === currentLang;
+    button.setAttribute("aria-pressed", String(active));
+    button.classList.toggle("active", active);
+  });
+}
+
+function setLanguage(lang) {
+  if (!SUPPORTED_LANGS.includes(lang) || lang === currentLang) return;
+  currentLang = lang;
+
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch (error) {
+    // La preferencia solo se guarda si el navegador lo permite.
+  }
+
+  applyStaticI18n();
+  renderProjects(currentFilter);
+  languageListeners.forEach(listener => listener(currentLang));
+}
 
 // ==========================================
 // PROJECT CATALOG
@@ -846,12 +1123,15 @@ const projects = [
     color: "#b91c1c",
     description:
       "Outrun the sunrise. Stay in shadow. A vampire survival drive through a neon desert at full speed.",
+    descriptionEs:
+      "Escapa del amanecer. Sobrevive en la sombra. Una carrera de supervivencia vampírica por un desierto neón a toda velocidad.",
     tags: ["Three.js r180", "WebGL2", "Web Audio", "Offline"],
     version: "v1.0.0",
     live: "https://duskbolt.vercel.app/",
     source: "",
     cover: "assets/duskbolt-cover.webp",
-    coverAlt: "Duskbolt — pantalla de inicio con el auto rojo en el desierto"
+    coverAlt: "Duskbolt — pantalla de inicio con el auto rojo en el desierto",
+    coverAltEn: "Duskbolt — start screen with the red car in the desert"
   },
 
   {
@@ -861,12 +1141,15 @@ const projects = [
     color: "#755121",
     description:
       "A 3D action and survival run as a black panther through a hostile desert, preserving the V4.2 edition.",
+    descriptionEs:
+      "Una carrera 3D de acción y supervivencia como una pantera negra por un desierto hostil, preservando la edición V4.2.",
     tags: ["Three.js r170", "WebGL2", "Web Audio", "Offline"],
     version: "v4.2.0",
     live: "https://obsidian-the-last-run.vercel.app/",
     source: "",
     cover: "assets/obsidian-cover.webp",
-    coverAlt: "Obsidian: The Last Run — portada con la pantera negra"
+    coverAlt: "Obsidian: The Last Run — portada con la pantera negra",
+    coverAltEn: "Obsidian: The Last Run — cover with the black panther"
   },
 
   {
@@ -876,12 +1159,15 @@ const projects = [
     color: "#1e3a8a",
     description:
       "A single-file visual workspace to map ideas, processes and decisions as connected boxes, with flat and isometric views, local save, JSON export, preview and print.",
+    descriptionEs:
+      "Un espacio de trabajo visual en un solo archivo para mapear ideas, procesos y decisiones como cajas conectadas, con vistas plana e isométrica, guardado local, exportación JSON, vista previa e impresión.",
     tags: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
     version: "v1.0.0",
     live: "https://rapidbox-flows.vercel.app/",
     source: "",
     cover: "assets/rapidbox-flows-cover.webp",
-    coverAlt: "rapidbox-flows — portada con cajas y flujos conectados"
+    coverAlt: "rapidbox-flows — portada con cajas y flujos conectados",
+    coverAltEn: "rapidbox-flows — cover with connected boxes and flows"
   },
 
   {
@@ -891,6 +1177,8 @@ const projects = [
     color: "#12567a",
     description:
       "An interactive boat racing experience with dynamic water and ocean environments.",
+    descriptionEs:
+      "Una experiencia interactiva de carreras en bote con agua dinámica y entornos oceánicos.",
     tags: ["WebGL2", "Water Shaders", "Physics"],
     version: "",
     live: "",
@@ -906,6 +1194,8 @@ const projects = [
     color: "#61347c",
     description:
       "A local AI-powered video creation platform for automated visual storytelling.",
+    descriptionEs:
+      "Una plataforma local de creación de video con IA para narrativa visual automatizada.",
     tags: ["Python", "FastAPI", "FFmpeg"],
     version: "",
     live: "",
@@ -921,6 +1211,8 @@ const projects = [
     color: "#284c86",
     description:
       "Experiments with local language models and autonomous AI agents.",
+    descriptionEs:
+      "Experimentos con modelos de lenguaje locales y agentes de IA autónomos.",
     tags: ["LLM", "Python", "AI Agents"],
     version: "",
     live: "",
@@ -936,6 +1228,8 @@ const projects = [
     color: "#286448",
     description:
       "Infrastructure automation and multicloud technology experiments.",
+    descriptionEs:
+      "Experimentos de automatización de infraestructura y tecnología multicloud.",
     tags: ["Ansible", "Linux", "DevOps"],
     version: "",
     live: "",
@@ -946,7 +1240,11 @@ const projects = [
 
 ];
 
+let currentFilter = "All";
+
 function renderProjects(filter = "All") {
+
+  currentFilter = filter;
 
   const grid = document.getElementById("projectGrid");
 
@@ -963,15 +1261,21 @@ function renderProjects(filter = "All") {
     card.className = "card";
 
     const action = project.category === "Games"
-      ? "Play Game"
-      : "Launch App";
+      ? t("actionPlay")
+      : t("actionLaunch");
+    const description = currentLang === "es"
+      ? (project.descriptionEs || project.description)
+      : project.description;
+    const coverAlt = currentLang === "en"
+      ? (project.coverAltEn || project.coverAlt || project.name)
+      : (project.coverAlt || project.name);
 
     card.innerHTML = `
 
       <div class="project-cover ${project.cover ? "has-image" : ""}"
            style="--cover-color:${project.color}">
         ${project.cover
-          ? `<img src="${project.cover}" alt="${project.coverAlt || project.name}" loading="lazy" decoding="async">`
+          ? `<img src="${project.cover}" alt="${coverAlt}" loading="lazy" decoding="async">`
           : project.icon
         }
       </div>
@@ -980,7 +1284,7 @@ function renderProjects(filter = "All") {
 
         <div class="project-meta">
           <div class="project-status ${project.live ? "online" : ""}">
-            ${project.live ? "● Available online" : "○ Coming Soon"}
+            ${project.live ? t("statusOnline") : t("statusSoon")}
           </div>
           ${project.version
             ? `<span class="project-version">${project.version}</span>`
@@ -990,7 +1294,7 @@ function renderProjects(filter = "All") {
 
         <h3>${project.name}</h3>
 
-        <p>${project.description}</p>
+        <p>${description}</p>
 
         <div class="tags">
           ${project.tags.map(tag =>
@@ -1008,7 +1312,7 @@ function renderProjects(filter = "All") {
                  ${action} ↗
                </a>`
             : `<button class="btn disabled" disabled>
-                 Coming Soon
+                 ${t("actionSoon")}
                </button>`
           }
 
@@ -1050,9 +1354,26 @@ document.querySelectorAll(".filter")
 
   });
 
+document.querySelectorAll("[data-lang]")
+  .forEach(button => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  });
+
+window.LANDING_I18N = {
+  get lang() {
+    return currentLang;
+  },
+  t,
+  setLanguage,
+  onChange(listener) {
+    if (typeof listener === "function") languageListeners.push(listener);
+  }
+};
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
+applyStaticI18n();
 renderProjects();
 
 </script>
@@ -1067,6 +1388,11 @@ const graph3d = document.getElementById("graph3d");
 const graph2d = document.getElementById("graph2d");
 const tooltip = document.getElementById("tooltip");
 const status = document.getElementById("graphStatus");
+const i18n = window.LANDING_I18N;
+const tr = (key, vars = {}) => i18n.t(key, vars);
+let contributions = null;
+let contributionsError = null;
+let statusMode = "loading";
 
 let renderer;
 let scene;
@@ -1079,6 +1405,48 @@ let active3D = true;
 let threeReady = false;
 let contributionData = [];
 let THREE;
+let labelRenderer;
+let monthLabelEntries = [];
+
+const MONTHS = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+};
+
+function monthNames() {
+  return MONTHS[i18n.lang] || MONTHS.en;
+}
+
+function getMonthLabels(weeks) {
+  const labels = [];
+  const monthOf = date => Number(date.slice(5, 7)) - 1;
+
+  weeks.forEach((week, weekIndex) => {
+    const firstOfMonth = week.contributionDays.find(day => day.date.slice(8, 10) === "01");
+    if (firstOfMonth) {
+      labels.push({ week: weekIndex, month: monthOf(firstOfMonth.date) });
+    }
+  });
+
+  if (!labels.length || labels[0].week >= 3) {
+    const firstWeek = weeks[0]?.contributionDays?.[0];
+    if (firstWeek) {
+      const firstMonth = monthOf(firstWeek.date);
+      if (!labels.length || labels[0].month !== firstMonth) {
+        labels.unshift({ week: 0, month: firstMonth });
+      }
+    }
+  }
+
+  return labels;
+}
+
+function update3DMonthTexts() {
+  const names = monthNames();
+  monthLabelEntries.forEach(entry => {
+    entry.el.textContent = names[entry.month] || "";
+  });
+}
 
 const palette = [
   "#25252b",
@@ -1112,6 +1480,19 @@ function render2D(weeks, maximum) {
 
   calendar.innerHTML = "";
 
+  const monthsEl = document.getElementById("months2d");
+  if (monthsEl) {
+    monthsEl.innerHTML = "";
+    const names = monthNames();
+    getMonthLabels(weeks).forEach(({ week, month }) => {
+      const label = document.createElement("span");
+      label.className = "month-label";
+      label.style.left = (week * 15) + "px";
+      label.textContent = names[month] || "";
+      monthsEl.appendChild(label);
+    });
+  }
+
   weeks.forEach((week, weekIndex) => {
 
     week.contributionDays.forEach(day => {
@@ -1126,7 +1507,7 @@ function render2D(weeks, maximum) {
       cell.style.gridRow = day.weekday + 1;
 
       cell.title =
-        `${day.date}: ${day.contributionCount} contributions`;
+        `${day.date}: ` + tr("contributionCount", { n: day.contributionCount });
 
       calendar.appendChild(cell);
 
@@ -1157,6 +1538,7 @@ function showMode(mode) {
 
     resize3D();
     renderer.render(scene, camera);
+    if (labelRenderer) labelRenderer.render(scene, camera);
 
   }
 
@@ -1196,6 +1578,7 @@ function resize3D() {
   camera.updateProjectionMatrix();
 
   renderer.setSize(width, height);
+  if (labelRenderer) labelRenderer.setSize(width, height);
 
 }
 
@@ -1205,6 +1588,8 @@ async function init3D(weeks, maximum) {
 
   const { OrbitControls } =
     await import("three/addons/controls/OrbitControls.js");
+  const { CSS2DRenderer, CSS2DObject } =
+    await import("three/addons/renderers/CSS2DRenderer.js");
 
   scene = new THREE.Scene();
 
@@ -1226,6 +1611,14 @@ async function init3D(weeks, maximum) {
   );
 
   graph3d.appendChild(renderer.domElement);
+
+  labelRenderer = new CSS2DRenderer();
+  labelRenderer.setSize(graph3d.clientWidth, graph3d.clientHeight);
+  labelRenderer.domElement.style.position = "absolute";
+  labelRenderer.domElement.style.top = "0";
+  labelRenderer.domElement.style.left = "0";
+  labelRenderer.domElement.style.pointerEvents = "none";
+  graph3d.appendChild(labelRenderer.domElement);
 
   controls = new OrbitControls(
     camera,
@@ -1339,6 +1732,18 @@ async function init3D(weeks, maximum) {
 
   scene.add(base);
 
+  monthLabelEntries = [];
+  const names = monthNames();
+  getMonthLabels(weeks).forEach(({ week, month }) => {
+    const el = document.createElement("div");
+    el.className = "month-label-3d";
+    el.textContent = names[month] || "";
+    const label = new CSS2DObject(el);
+    label.position.set(week - center, 0.25, 4.65);
+    scene.add(label);
+    monthLabelEntries.push({ el, month });
+  });
+
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
 
@@ -1372,7 +1777,7 @@ async function init3D(weeks, maximum) {
       if (!day) return;
 
       tooltip.textContent =
-        `${day.date} · ${day.contributionCount} contributions`;
+        `${day.date} · ` + tr("contributionCount", { n: day.contributionCount });
 
       tooltip.hidden = false;
 
@@ -1424,10 +1829,72 @@ async function init3D(weeks, maximum) {
     controls.update();
 
     renderer.render(scene, camera);
+    if (labelRenderer) labelRenderer.render(scene, camera);
 
   });
 
 }
+
+function updateStatusText() {
+
+  if (statusMode === "loading") {
+    status.textContent = tr("loading");
+  } else if (statusMode === "ready") {
+    status.textContent = "";
+  } else if (statusMode === "2d-fallback") {
+    status.textContent = tr("threeUnavailable");
+  } else if (statusMode === "error") {
+    status.textContent = tr("loadError", {
+      msg: contributionsError?.message || "Unknown error"
+    });
+  }
+
+}
+
+function updateContributionTexts() {
+
+  updateStatusText();
+
+  const total = document.getElementById("total");
+  const updated = document.getElementById("updated");
+
+  if (!contributions) {
+    total.textContent = tr("graphTitle");
+    updated.textContent = "";
+    return;
+  }
+
+  const locale = i18n.lang === "es" ? "es-AR" : "en-US";
+  const data = contributions;
+
+  total.textContent = tr("contributionsInYear", {
+    n: data.totalContributions.toLocaleString(locale)
+  });
+
+  document.getElementById("yearTotal").textContent =
+    data.totalContributions.toLocaleString(locale);
+
+  document.getElementById("bestDay").textContent =
+    data.busiestDay;
+
+  document.getElementById("longest").textContent =
+    data.longestStreak + "d";
+
+  document.getElementById("current").textContent =
+    data.currentStreak + "d";
+
+  updated.textContent = tr("updated", {
+    date: new Date(data.updatedAt).toLocaleString(locale)
+  });
+
+  render2D(data.weeks, Math.max(1, data.busiestDay));
+  update3DMonthTexts();
+
+}
+
+i18n.onChange(() => {
+  updateContributionTexts();
+});
 
 async function loadContributions() {
 
@@ -1451,45 +1918,22 @@ async function loadContributions() {
 
     }
 
-    document.getElementById("total").textContent =
-      data.totalContributions.toLocaleString()
-      + " contributions in the last year";
-
-    document.getElementById("yearTotal").textContent =
-      data.totalContributions.toLocaleString();
-
-    document.getElementById("bestDay").textContent =
-      data.busiestDay;
-
-    document.getElementById("longest").textContent =
-      data.longestStreak + "d";
-
-    document.getElementById("current").textContent =
-      data.currentStreak + "d";
-
-    if (data.avatarUrl) {
-
-      document.getElementById("avatar").src =
-        data.avatarUrl;
-
-    }
-
-    document.getElementById("updated").textContent =
-      "Source: GitHub API · Updated: "
-      + new Date(data.updatedAt).toLocaleString();
+    contributions = data;
+    contributionsError = null;
+    statusMode = "ready";
+    updateContributionTexts();
 
     const maximum = Math.max(
       1,
       data.busiestDay
     );
 
-    render2D(data.weeks, maximum);
-
     try {
 
       await init3D(data.weeks, maximum);
 
-      status.textContent = "";
+      statusMode = "ready";
+      updateStatusText();
 
       showMode("3d");
 
@@ -1497,8 +1941,8 @@ async function loadContributions() {
 
       console.warn("3D unavailable:", error);
 
-      status.textContent =
-        "3D unavailable. Showing real GitHub data in 2D.";
+      statusMode = "2d-fallback";
+      updateStatusText();
 
       document.getElementById("btn3d").disabled = true;
 
@@ -1508,8 +1952,9 @@ async function loadContributions() {
 
   } catch (error) {
 
-    status.textContent =
-      "GitHub activity unavailable: " + error.message;
+    contributionsError = error;
+    statusMode = "error";
+    updateStatusText();
 
     graph3d.hidden = true;
     graph2d.hidden = true;

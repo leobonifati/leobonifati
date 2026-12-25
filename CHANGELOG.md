@@ -7,6 +7,18 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+
+### Added
+
+- Foto de perfil local `assets/avatar.webp` (512×512, 12.386 B) en el hero, en reemplazo del avatar remoto de GitHub; tamaño 120 px en desktop y 96 px en mobile.
+- Selector de idioma ES/EN en la navegación con preferencia persistente (`localStorage.leobonifati-lang`): textos estáticos, tarjetas de proyectos, filtros, estados, botones, accesibilidad, gráfico y estadísticas dinámicas de GitHub traducidos.
+- Etiquetas de meses en la actividad de GitHub (ES/EN): eje de meses en la vista 2D y labels 3D en la escena Three.js.
+
+### Changed
+
+- Versión del sitio actualizada a **v1.2.0** en el pie.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
