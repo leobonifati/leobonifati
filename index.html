@@ -1,17 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Leonardo Bonifati - Technology, automation, artificial intelligence and creative development.">
+
 <title>LEOBONIFATI | Personal Portfolio</title>
 
 <style>
+
 :root {
-  --bg: #0c0c0e;
-  --panel: #141417;
-  --border: #29292f;
+  --bg: #09090b;
+  --panel: #121215;
+  --border: #27272d;
   --text: #f4f4f5;
   --muted: #9696a3;
   --accent: #a78bfa;
@@ -40,8 +42,13 @@ a {
   text-decoration: none;
 }
 
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
 .container {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
   padding: 0 24px;
 }
@@ -50,7 +57,7 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #0c0c0ee8;
+  background: #09090bed;
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
@@ -71,9 +78,9 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 24px;
-  font-size: 13px;
+  gap: 22px;
   color: var(--muted);
+  font-size: 13px;
 }
 
 .nav-links a:hover {
@@ -81,31 +88,44 @@ nav {
 }
 
 .hero {
-  padding: 110px 0 80px;
-  position: relative;
+  padding: 100px 0 65px;
   background: radial-gradient(
-    ellipse at 70% 20%,
-    #8b5cf618,
+    ellipse at 75% 10%,
+    #8b5cf620,
     transparent 65%
   );
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  object-fit: cover;
 }
 
 .status {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 5px 14px;
   border: 1px solid var(--border);
   border-radius: 30px;
-  font-size: 12px;
+  padding: 6px 14px;
   color: var(--muted);
+  font-size: 12px;
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
   background: var(--green);
+  border-radius: 50%;
   box-shadow: 0 0 12px var(--green);
   animation: pulse 2s infinite;
 }
@@ -115,25 +135,25 @@ nav {
 }
 
 h1 {
-  font-size: clamp(32px, 7.5vw, 85px);
+  font-size: clamp(30px, 7vw, 85px);
   letter-spacing: -3px;
-  line-height: 1.1;
-  margin: 25px 0;
-  background: linear-gradient(120deg, #fff, #a78bfa);
-  -webkit-background-clip: text;
+  line-height: 1.15;
+  margin: 24px 0;
+  background: linear-gradient(120deg, white, var(--accent));
   background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
   overflow-wrap: anywhere;
 }
 
 .hero h2 {
-  font-size: clamp(20px, 4vw, 30px);
+  font-size: clamp(20px, 4vw, 28px);
   font-weight: 500;
 }
 
 .hero p {
   color: var(--muted);
-  max-width: 650px;
+  max-width: 700px;
   margin: 20px 0 30px;
 }
 
@@ -145,33 +165,35 @@ h1 {
 
 .btn {
   display: inline-block;
-  padding: 11px 22px;
-  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  padding: 10px 20px;
   border: 1px solid var(--border);
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 13px;
   transition: .25s;
 }
 
 .btn-primary {
-  background: #f4f4f5;
-  color: #111;
+  background: var(--text);
+  color: var(--bg);
   font-weight: 600;
 }
 
 .btn:hover {
-  transform: translateY(-3px);
   border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 section {
-  padding: 35px 0 50px;
+  padding: 35px 0 45px;
   scroll-margin-top: 90px;
 }
 
 .section-title {
-  font-size: 24px;
-  margin-bottom: 8px;
+  font-size: 25px;
   letter-spacing: -.7px;
+  margin-bottom: 8px;
 }
 
 .section-desc {
@@ -180,118 +202,99 @@ section {
   margin-bottom: 24px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.card {
+.panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 25px;
-  transition: .3s;
-  overflow: hidden;
-}
-
-.card:hover {
-  border-color: #a78bfa88;
-  transform: translateY(-4px);
-  box-shadow: 0 10px 40px #0005;
-}
-
-.project-icon {
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-.card h3 {
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.card p {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 18px 0;
-}
-
-.tag {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 5px;
-  background: #202025;
-  border: 1px solid var(--border);
-  color: #bdbdc7;
-}
-
-.project-link {
-  color: var(--accent);
-  font-size: 13px;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.skill {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.skill:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.github-panel {
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 15px;
   padding: 22px;
-  background: #101012;
 }
 
 .graph-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
-.graph-header button {
-  background: #242428;
-  color: white;
+.graph-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.graph-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+.graph-buttons button {
+  background: #202025;
+  color: var(--muted);
   border: 1px solid var(--border);
+  padding: 5px 14px;
   border-radius: 6px;
-  padding: 6px 12px;
-  cursor: pointer;
+  font-size: 12px;
 }
 
-canvas {
-  display: block;
+.graph-buttons button.active {
+  background: #283d2d;
+  color: var(--green);
+  border-color: #326a40;
+}
+
+.graph-wrap {
+  position: relative;
+  min-height: 340px;
+  margin: 18px 0;
+}
+
+#graph3d {
   width: 100%;
-  height: 330px;
-  margin: 15px 0;
-  cursor: grab;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+#graph3d canvas {
+  display: block;
   touch-action: none;
 }
 
-canvas:active {
-  cursor: grabbing;
+#graph2d {
+  overflow-x: auto;
+  padding: 35px 0;
+}
+
+#graph2d[hidden],
+#graph3d[hidden] {
+  display: none;
+}
+
+.calendar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-columns: 12px;
+  gap: 3px;
+  width: max-content;
+  margin: auto;
+}
+
+.day {
+  border-radius: 2px;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #202025;
+  border: 1px solid #444;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  z-index: 5;
+  white-space: nowrap;
 }
 
 .stats {
@@ -310,19 +313,158 @@ canvas:active {
 
 .stat strong {
   color: var(--green);
-  font-size: 27px;
+  font-size: 28px;
   font-family: monospace;
 }
 
 .graph-note {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.legend span {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+#graphStatus {
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 7px 15px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.filter.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #a78bfa10;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: #a78bfa88;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px #0005;
+}
+
+.project-cover {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--cover-color),
+    #111 80%
+  );
+}
+
+.card-content {
+  padding: 22px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-status {
   font-size: 11px;
   color: var(--muted);
-  margin-top: 20px;
+}
+
+.project-status.online {
+  color: var(--green);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #bdbdc7;
+  background: #202025;
+}
+
+.disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.skill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 35px 0;
+  padding: 30px 0;
   color: var(--muted);
   font-size: 13px;
 }
@@ -330,35 +472,12 @@ footer {
 .footer-inner {
   display: flex;
   justify-content: space-between;
+  gap: 15px;
   flex-wrap: wrap;
-  gap: 20px;
-}
-
-.socials {
-  display: flex;
-  gap: 20px;
-}
-
-.socials a:hover {
-  color: var(--accent);
-}
-
-.reveal {
-  animation: appear .8s ease both;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 650px) {
+
   .grid {
     grid-template-columns: 1fr;
   }
@@ -368,20 +487,25 @@ footer {
   }
 
   .hero {
-    padding: 65px 0;
+    padding: 60px 0;
   }
 
   .nav-links {
-    gap: 14px;
+    gap: 13px;
   }
 
-  canvas {
-    height: 240px;
+  .graph-wrap {
+    min-height: 260px;
   }
 
-  h1 {
-    letter-spacing: -2px;
+  #graph3d {
+    height: 260px;
   }
+
+  .panel {
+    padding: 15px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -391,31 +515,55 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
 </head>
 
 <body>
 
 <nav>
   <div class="container nav-inner">
+
     <a class="logo" href="#">LEOBONIFATI</a>
 
     <div class="nav-links">
       <a href="#about">About</a>
+      <a href="#activity">Activity</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Stack</a>
-      <a href="#activity">Activity</a>
     </div>
+
   </div>
 </nav>
 
 <main class="container">
 
-  <header class="hero reveal" id="about">
+  <header class="hero" id="about">
 
-    <div class="status">
-      <span class="dot"></span>
-      Technology & Creative Innovation
+    <div class="hero-top">
+
+      <img
+        id="avatar"
+        class="avatar"
+        src="https://github.com/leobonifati.png?size=160"
+        alt="GitHub profile picture"
+      >
+
+      <div class="status">
+        <span class="dot"></span>
+        Technology & Creative Innovation
+      </div>
+
     </div>
 
     <h1>LEOBONIFATI.</h1>
@@ -432,6 +580,7 @@ footer {
     </p>
 
     <div class="actions">
+
       <a class="btn btn-primary" href="#projects">
         Explore my work ↗
       </a>
@@ -442,124 +591,142 @@ footer {
          rel="noopener noreferrer">
         GitHub ↗
       </a>
+
     </div>
 
   </header>
 
-  <section id="projects">
+  <section id="activity">
 
-    <h2 class="section-title">Featured Projects</h2>
+    <h2 class="section-title">GitHub Activity</h2>
 
     <p class="section-desc">
-      A selection of creative and technical experiments.
+      Real contributions over the last year.
     </p>
 
-    <div class="grid">
+    <div class="panel">
 
-      <article class="card">
-        <div class="project-icon">🐆</div>
+      <div class="graph-header">
 
-        <h3>Black Panther</h3>
+        <span class="graph-title" id="total">
+          GitHub Contributions
+        </span>
 
-        <p>
-          An immersive 3D action game featuring
-          procedural environments, dynamic obstacles
-          and real-time synthesized audio.
-        </p>
+        <div class="graph-buttons">
 
-        <div class="tags">
-          <span class="tag">Three.js</span>
-          <span class="tag">WebGL2</span>
-          <span class="tag">Web Audio</span>
+          <button id="btn3d" class="active">
+            3D
+          </button>
+
+          <button id="btn2d">
+            2D
+          </button>
+
+          <button id="reset">
+            Reset
+          </button>
+
         </div>
 
-        <a class="project-link"
-           href="https://github.com/leobonifati"
-           target="_blank"
-           rel="noopener noreferrer">
-          Explore GitHub ↗
-        </a>
-      </article>
+      </div>
 
-      <article class="card">
-        <div class="project-icon">🎬</div>
+      <div id="graphStatus">
+        Loading GitHub contributions...
+      </div>
 
-        <h3>AI Video Factory</h3>
+      <div class="graph-wrap">
 
-        <p>
-          An experimental local AI-powered video
-          creation platform for automated visual
-          storytelling.
-        </p>
+        <div id="graph3d"></div>
 
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">FFmpeg</span>
-          <span class="tag">AI</span>
+        <div id="graph2d" hidden>
+          <div class="calendar" id="calendar"></div>
         </div>
 
-        <a class="project-link"
-           href="https://github.com/leobonifati"
-           target="_blank"
-           rel="noopener noreferrer">
-          Explore GitHub ↗
-        </a>
-      </article>
+        <div class="tooltip" id="tooltip" hidden></div>
 
-      <article class="card">
-        <div class="project-icon">⚙️</div>
+      </div>
 
-        <h3>Automation & Infrastructure</h3>
+      <div class="legend">
+        Less
+        <span style="background:#25252b"></span>
+        <span style="background:#0e4429"></span>
+        <span style="background:#006d32"></span>
+        <span style="background:#26a641"></span>
+        <span style="background:#39d353"></span>
+        More
+      </div>
 
-        <p>
-          Infrastructure automation, multicloud
-          environments, orchestration and
-          open-source technology experiments.
-        </p>
+      <div class="stats">
 
-        <div class="tags">
-          <span class="tag">Ansible</span>
-          <span class="tag">Linux</span>
-          <span class="tag">Cloud</span>
-          <span class="tag">DevOps</span>
+        <div class="stat">
+          <small>Year total</small>
+          <strong id="yearTotal">—</strong>
         </div>
 
-        <a class="project-link"
-           href="https://github.com/leobonifati"
-           target="_blank"
-           rel="noopener noreferrer">
-          Explore GitHub ↗
-        </a>
-      </article>
-
-      <article class="card">
-        <div class="project-icon">🧠</div>
-
-        <h3>AI Laboratory</h3>
-
-        <p>
-          Experiments with local language models,
-          autonomous agents, automation and
-          open-source artificial intelligence.
-        </p>
-
-        <div class="tags">
-          <span class="tag">LLM</span>
-          <span class="tag">Linux</span>
-          <span class="tag">Python</span>
-          <span class="tag">AI Agents</span>
+        <div class="stat">
+          <small>Busiest day</small>
+          <strong id="bestDay">—</strong>
         </div>
 
-        <a class="project-link"
-           href="https://github.com/leobonifati"
-           target="_blank"
-           rel="noopener noreferrer">
-          Explore GitHub ↗
-        </a>
-      </article>
+        <div class="stat">
+          <small>Longest streak</small>
+          <strong id="longest">—</strong>
+        </div>
+
+        <div class="stat">
+          <small>Current streak</small>
+          <strong id="current">—</strong>
+        </div>
+
+      </div>
+
+      <p class="graph-note">
+        Drag to rotate · Scroll to zoom ·
+        Right-click drag to pan · Hover for details
+      </p>
+
+      <p class="graph-note" id="updated"></p>
 
     </div>
+
+  </section>
+
+  <section id="projects">
+
+    <h2 class="section-title">
+      Interactive Projects
+    </h2>
+
+    <p class="section-desc">
+      Games, applications and technology experiments.
+    </p>
+
+    <div class="filters" id="filters">
+
+      <button class="filter active" data-filter="All">
+        All
+      </button>
+
+      <button class="filter" data-filter="Games">
+        Games
+      </button>
+
+      <button class="filter" data-filter="Applications">
+        Applications
+      </button>
+
+      <button class="filter" data-filter="AI">
+        Artificial Intelligence
+      </button>
+
+      <button class="filter" data-filter="Automation">
+        Automation
+      </button>
+
+    </div>
+
+    <div class="grid" id="projectGrid"></div>
+
   </section>
 
   <section id="skills">
@@ -571,6 +738,7 @@ footer {
     </p>
 
     <div class="skills">
+
       <span class="skill">Python</span>
       <span class="skill">JavaScript</span>
       <span class="skill">HTML5</span>
@@ -588,59 +756,9 @@ footer {
       <span class="skill">Artificial Intelligence</span>
       <span class="skill">FastAPI</span>
       <span class="skill">Vercel</span>
-    </div>
-
-  </section>
-
-  <section id="activity">
-
-    <h2 class="section-title">GitHub Activity</h2>
-
-    <p class="section-desc">
-      An interactive visualization of coding activity.
-    </p>
-
-    <div class="github-panel">
-
-      <div class="graph-header">
-        <span id="total"></span>
-        <button id="toggle">Switch to 2D</button>
-      </div>
-
-      <canvas id="graph"
-              aria-label="Illustrative GitHub contribution graph">
-      </canvas>
-
-      <div class="stats">
-
-        <div class="stat">
-          <small>Year total</small>
-          <strong id="yearTotal">0</strong>
-        </div>
-
-        <div class="stat">
-          <small>Busiest day</small>
-          <strong id="bestDay">0</strong>
-        </div>
-
-        <div class="stat">
-          <small>Longest streak</small>
-          <strong id="longest">0</strong>
-        </div>
-
-        <div class="stat">
-          <small>Current streak</small>
-          <strong id="current">0</strong>
-        </div>
-
-      </div>
-
-      <p class="graph-note">
-        Demo data · Drag to change perspective ·
-        Double-click to reset
-      </p>
 
     </div>
+
   </section>
 
   <section id="contact">
@@ -648,8 +766,7 @@ footer {
     <h2 class="section-title">Let's connect.</h2>
 
     <p class="section-desc">
-      Interested in technology, innovation
-      or collaboration?
+      Interested in technology, innovation or collaboration?
     </p>
 
     <a class="btn"
@@ -672,17 +789,7 @@ footer {
       · Buenos Aires, Argentina
     </span>
 
-    <div class="socials">
-
-      <a href="https://github.com/leobonifati"
-         target="_blank"
-         rel="noopener noreferrer">
-        GitHub
-      </a>
-
-      <a href="#about">Back to top ↑</a>
-
-    </div>
+    <a href="#about">Back to top ↑</a>
 
   </div>
 
@@ -690,275 +797,644 @@ footer {
 
 <script>
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+// ==========================================
+// PROJECT CATALOG
+// Edit URLs here after deploying each project.
+// ==========================================
 
-const canvas = document.getElementById("graph");
-const ctx = canvas.getContext("2d");
+const projects = [
 
-let mode3D = true;
-let angle = 0.65;
-let dragging = false;
-let lastX = 0;
+  {
+    name: "Black Panther",
+    category: "Games",
+    icon: "🐆",
+    color: "#755121",
+    description:
+      "An immersive 3D action game featuring dynamic obstacles and real-time audio.",
+    tags: ["Three.js", "WebGL2", "Web Audio"],
+    live: "",
+    source: ""
+  },
 
-// DEMO DATA.
-// Replace with real GitHub API data in production.
+  {
+    name: "Ocean Racing",
+    category: "Games",
+    icon: "🚤",
+    color: "#12567a",
+    description:
+      "An interactive boat racing experience with dynamic water and ocean environments.",
+    tags: ["WebGL2", "Water Shaders", "Physics"],
+    live: "",
+    source: ""
+  },
 
-const data = Array.from({ length: 365 }, (_, i) => {
+  {
+    name: "AI Video Factory",
+    category: "Applications",
+    icon: "🎬",
+    color: "#61347c",
+    description:
+      "A local AI-powered video creation platform for automated visual storytelling.",
+    tags: ["Python", "FastAPI", "FFmpeg"],
+    live: "",
+    source: ""
+  },
 
-  const n = Math.abs(
-    Math.sin(i * 12.9898) * 43758.5453
+  {
+    name: "AI Laboratory",
+    category: "AI",
+    icon: "🧠",
+    color: "#284c86",
+    description:
+      "Experiments with local language models and autonomous AI agents.",
+    tags: ["LLM", "Python", "AI Agents"],
+    live: "",
+    source: ""
+  },
+
+  {
+    name: "Automation & Infrastructure",
+    category: "Automation",
+    icon: "⚙️",
+    color: "#286448",
+    description:
+      "Infrastructure automation and multicloud technology experiments.",
+    tags: ["Ansible", "Linux", "DevOps"],
+    live: "",
+    source: ""
+  }
+
+];
+
+function renderProjects(filter = "All") {
+
+  const grid = document.getElementById("projectGrid");
+
+  grid.innerHTML = "";
+
+  const selected = projects.filter(
+    project => filter === "All"
+      || project.category === filter
   );
 
-  const r = n - Math.floor(n);
+  for (const project of selected) {
 
-  return r < 0.38
-    ? 0
-    : Math.floor(r * (i > 180 ? 25 : 9));
+    const card = document.createElement("article");
+    card.className = "card";
 
-});
+    const action = project.category === "Games"
+      ? "Play Game"
+      : "Launch App";
 
-const total = data.reduce((a, b) => a + b, 0);
+    card.innerHTML = `
 
-let longest = 0;
-let streak = 0;
+      <div class="project-cover"
+           style="--cover-color:${project.color}">
+        ${project.icon}
+      </div>
 
-for (const value of data) {
+      <div class="card-content">
 
-  streak = value > 0 ? streak + 1 : 0;
-  longest = Math.max(longest, streak);
+        <div class="project-status ${project.live ? "online" : ""}">
+          ${project.live ? "● Available online" : "○ Not deployed"}
+        </div>
+
+        <h3>${project.name}</h3>
+
+        <p>${project.description}</p>
+
+        <div class="tags">
+          ${project.tags.map(tag =>
+            `<span class="tag">${tag}</span>`
+          ).join("")}
+        </div>
+
+        <div class="actions">
+
+          ${project.live
+            ? `<a class="btn btn-primary"
+                  href="${project.live}"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                 ${action} ↗
+               </a>`
+            : `<button class="btn disabled" disabled>
+                 Not available yet
+               </button>`
+          }
+
+          ${project.source
+            ? `<a class="btn"
+                  href="${project.source}"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                 Source Code ↗
+               </a>`
+            : ""
+          }
+
+        </div>
+
+      </div>
+
+    `;
+
+    grid.appendChild(card);
+
+  }
 
 }
 
-document.getElementById("total").textContent =
-  total.toLocaleString() + " contributions · Demo";
+document.querySelectorAll(".filter")
+  .forEach(button => {
 
-document.getElementById("yearTotal").textContent =
-  total.toLocaleString();
+    button.addEventListener("click", () => {
 
-document.getElementById("bestDay").textContent =
-  Math.max(...data);
+      document.querySelectorAll(".filter")
+        .forEach(b => b.classList.remove("active"));
 
-document.getElementById("longest").textContent =
-  longest + "d";
+      button.classList.add("active");
 
-document.getElementById("current").textContent =
-  streak + "d";
+      renderProjects(button.dataset.filter);
 
-const colors = [
-  "#29292d",
+    });
+
+  });
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderProjects();
+
+</script>
+
+<script type="module">
+
+// ==========================================
+// REAL GITHUB CONTRIBUTIONS
+// ==========================================
+
+const graph3d = document.getElementById("graph3d");
+const graph2d = document.getElementById("graph2d");
+const tooltip = document.getElementById("tooltip");
+const status = document.getElementById("graphStatus");
+
+let renderer;
+let scene;
+let camera;
+let controls;
+let bars;
+let raycaster;
+let pointer;
+let active3D = true;
+let threeReady = false;
+let contributionData = [];
+let THREE;
+
+const palette = [
+  "#25252b",
   "#0e4429",
   "#006d32",
   "#26a641",
   "#39d353"
 ];
 
-function colorFor(n) {
+function getColor(day, maximum) {
 
-  return colors[
-    n === 0 ? 0 :
-    n < 5 ? 1 :
-    n < 10 ? 2 :
-    n < 18 ? 3 : 4
-  ];
-
-}
-
-function polygon(points, color) {
-
-  ctx.beginPath();
-
-  points.forEach(([x, y], i) => {
-    i === 0
-      ? ctx.moveTo(x, y)
-      : ctx.lineTo(x, y);
-  });
-
-  ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
-  ctx.strokeStyle = "#101012";
-  ctx.lineWidth = 0.5;
-  ctx.stroke();
-
-}
-
-function render() {
-
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-
-  const dpr = Math.min(
-    window.devicePixelRatio || 1, 2
-  );
-
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, width, height);
-
-  const size = Math.min(
-    (width - 30) / 61,
-    (height - 20) / 42,
-    13
-  );
-
-  if (!mode3D) {
-
-    const step = (width - 20) / 53;
-    const cell = Math.max(1, step - 2);
-    const startY = (height - step * 7) / 2;
-
-    data.forEach((n, i) => {
-
-      const week = Math.floor(i / 7);
-      const day = i % 7;
-
-      ctx.fillStyle = colorFor(n);
-
-      ctx.fillRect(
-        10 + week * step,
-        startY + day * step,
-        cell,
-        cell
-      );
-
-    });
-
-    return;
-
+  if (!day.contributionCount) {
+    return palette[0];
   }
 
-  const slope = angle * 0.55;
-
-  const graphWidth = size * 58;
-  const originX = (width - graphWidth) / 2 + size * 6;
-
-  const graphHeight = size * (
-    52 * slope + 7 * .43 + 7
-  );
-
-  const originY = Math.max(
-    size * 6,
-    (height - graphHeight) / 2 + size * 6
-  );
-
-  for (let week = 0; week < 53; week++) {
-
-    for (let day = 0; day < 7; day++) {
-
-      const index = week * 7 + day;
-
-      if (index >= data.length) continue;
-
-      const n = data[index];
-
-      const x = originX
-        + week * size
-        - day * size * .8;
-
-      const y = originY
-        + week * size * slope
-        + day * size * .43;
-
-      const s = size * .96;
-      const h = n * size * .23 + 1;
-
-      const a = [x, y - h];
-
-      const b = [
-        x + s,
-        y + s * slope - h
-      ];
-
-      const c = [
-        x + s * .2,
-        y + s * (slope + .43) - h
-      ];
-
-      const d = [
-        x - s * .8,
-        y + s * .43 - h
-      ];
-
-      polygon([
-        d, c,
-        [c[0], c[1] + h],
-        [d[0], d[1] + h]
-      ], n ? "#12652d" : "#222225");
-
-      polygon([
-        b, c,
-        [c[0], c[1] + h],
-        [b[0], b[1] + h]
-      ], n ? "#0b4824" : "#1c1c20");
-
-      polygon([a, b, c, d], colorFor(n));
-
-    }
-
-  }
-
-}
-
-document.getElementById("toggle")
-  .addEventListener("click", function () {
-
-    mode3D = !mode3D;
-
-    this.textContent = mode3D
-      ? "Switch to 2D"
-      : "Switch to 3D";
-
-    render();
-
-  });
-
-canvas.addEventListener("pointerdown", e => {
-
-  dragging = true;
-  lastX = e.clientX;
-  canvas.setPointerCapture(e.pointerId);
-
-});
-
-canvas.addEventListener("pointermove", e => {
-
-  if (!dragging || !mode3D) return;
-
-  angle = Math.max(
-    0.1,
+  const level = Math.max(
+    1,
     Math.min(
-      0.9,
-      angle + (e.clientX - lastX) * .003
+      4,
+      Math.ceil(day.contributionCount / maximum * 4)
     )
   );
 
-  lastX = e.clientX;
+  return palette[level];
 
-  render();
+}
 
-});
+function render2D(weeks, maximum) {
 
-canvas.addEventListener("pointerup", () => {
-  dragging = false;
-});
+  const calendar = document.getElementById("calendar");
 
-canvas.addEventListener("pointercancel", () => {
-  dragging = false;
-});
+  calendar.innerHTML = "";
 
-canvas.addEventListener("dblclick", () => {
-  angle = .65;
-  render();
-});
+  weeks.forEach((week, weekIndex) => {
 
-window.addEventListener("resize", render);
+    week.contributionDays.forEach(day => {
 
-render();
+      const cell = document.createElement("div");
+
+      cell.className = "day";
+
+      cell.style.background = getColor(day, maximum);
+
+      cell.style.gridColumn = weekIndex + 1;
+      cell.style.gridRow = day.weekday + 1;
+
+      cell.title =
+        `${day.date}: ${day.contributionCount} contributions`;
+
+      calendar.appendChild(cell);
+
+    });
+
+  });
+
+}
+
+function showMode(mode) {
+
+  if (mode === "3d" && !threeReady) return;
+
+  active3D = mode === "3d";
+
+  graph3d.hidden = !active3D;
+  graph2d.hidden = active3D;
+
+  tooltip.hidden = true;
+
+  document.getElementById("btn3d")
+    .classList.toggle("active", active3D);
+
+  document.getElementById("btn2d")
+    .classList.toggle("active", !active3D);
+
+  if (active3D && renderer) {
+
+    resize3D();
+    renderer.render(scene, camera);
+
+  }
+
+}
+
+document.getElementById("btn3d")
+  .addEventListener("click", () => showMode("3d"));
+
+document.getElementById("btn2d")
+  .addEventListener("click", () => showMode("2d"));
+
+document.getElementById("reset")
+  .addEventListener("click", () => {
+
+    if (controls && active3D) controls.reset();
+
+  });
+
+function resize3D() {
+
+  if (!renderer || !camera || graph3d.hidden) return;
+
+  const width = graph3d.clientWidth;
+  const height = graph3d.clientHeight;
+
+  if (!width || !height) return;
+
+  const aspect = width / height;
+
+  const view = Math.max(24, 62 / aspect);
+
+  camera.left = -view * aspect / 2;
+  camera.right = view * aspect / 2;
+  camera.top = view / 2;
+  camera.bottom = -view / 2;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width, height);
+
+}
+
+async function init3D(weeks, maximum) {
+
+  THREE = await import("three");
+
+  const { OrbitControls } =
+    await import("three/addons/controls/OrbitControls.js");
+
+  scene = new THREE.Scene();
+
+  scene.background = new THREE.Color("#121215");
+
+  camera = new THREE.OrthographicCamera(
+    -40, 40, 20, -20, 0.1, 500
+  );
+
+  camera.position.set(38, 45, 55);
+
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false
+  });
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
+
+  graph3d.appendChild(renderer.domElement);
+
+  controls = new OrbitControls(
+    camera,
+    renderer.domElement
+  );
+
+  controls.target.set(0, 1, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minZoom = 0.5;
+  controls.maxZoom = 5;
+  controls.maxPolarAngle = Math.PI / 2.05;
+  controls.update();
+  controls.saveState();
+
+  const ambient = new THREE.HemisphereLight(
+    0xffffff,
+    0x334433,
+    2
+  );
+
+  scene.add(ambient);
+
+  const directional = new THREE.DirectionalLight(
+    0xffffff,
+    2
+  );
+
+  directional.position.set(15, 35, 20);
+
+  scene.add(directional);
+
+  contributionData = [];
+
+  weeks.forEach((week, weekIndex) => {
+
+    week.contributionDays.forEach(day => {
+
+      contributionData.push({
+        ...day,
+        week: weekIndex
+      });
+
+    });
+
+  });
+
+  const geometry = new THREE.BoxGeometry(
+    0.85, 1, 0.85
+  );
+
+  const material = new THREE.MeshStandardMaterial({
+    roughness: 0.75,
+    metalness: 0.05
+  });
+
+  bars = new THREE.InstancedMesh(
+    geometry,
+    material,
+    contributionData.length
+  );
+
+  const dummy = new THREE.Object3D();
+
+  const center = (weeks.length - 1) / 2;
+
+  contributionData.forEach((day, i) => {
+
+    const height = day.contributionCount > 0
+      ? 0.25 + Math.sqrt(
+          day.contributionCount / maximum
+        ) * 8
+      : 0.12;
+
+    dummy.position.set(
+      day.week - center,
+      height / 2,
+      day.weekday - 3
+    );
+
+    dummy.scale.set(1, height, 1);
+
+    dummy.updateMatrix();
+
+    bars.setMatrixAt(i, dummy.matrix);
+
+    bars.setColorAt(
+      i,
+      new THREE.Color(getColor(day, maximum))
+    );
+
+  });
+
+  bars.instanceMatrix.needsUpdate = true;
+
+  if (bars.instanceColor) {
+    bars.instanceColor.needsUpdate = true;
+  }
+
+  scene.add(bars);
+
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(weeks.length + 1, 0.15, 8),
+    new THREE.MeshStandardMaterial({
+      color: 0x202025,
+      roughness: 1
+    })
+  );
+
+  base.position.y = -0.12;
+
+  scene.add(base);
+
+  raycaster = new THREE.Raycaster();
+  pointer = new THREE.Vector2();
+
+  renderer.domElement.addEventListener(
+    "pointermove",
+    event => {
+
+      const rect =
+        renderer.domElement.getBoundingClientRect();
+
+      pointer.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+      pointer.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+
+      const hits = raycaster.intersectObject(bars);
+
+      if (!hits.length) {
+
+        tooltip.hidden = true;
+        return;
+
+      }
+
+      const day =
+        contributionData[hits[0].instanceId];
+
+      if (!day) return;
+
+      tooltip.textContent =
+        `${day.date} · ${day.contributionCount} contributions`;
+
+      tooltip.hidden = false;
+
+      const wrap =
+        graph3d.parentElement.getBoundingClientRect();
+
+      tooltip.style.left = Math.max(
+        0,
+        Math.min(
+          event.clientX - wrap.left + 12,
+          wrap.width - tooltip.offsetWidth
+        )
+      ) + "px";
+
+      tooltip.style.top = Math.max(
+        0,
+        event.clientY - wrap.top - 35
+      ) + "px";
+
+    }
+  );
+
+  renderer.domElement.addEventListener(
+    "pointerleave",
+    () => tooltip.hidden = true
+  );
+
+  renderer.domElement.addEventListener(
+    "dblclick",
+    () => controls.reset()
+  );
+
+  threeReady = true;
+
+  resize3D();
+
+  new ResizeObserver(resize3D).observe(graph3d);
+
+  let visible = true;
+
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+  }).observe(graph3d);
+
+  renderer.setAnimationLoop(() => {
+
+    if (!active3D || !visible || document.hidden) return;
+
+    controls.update();
+
+    renderer.render(scene, camera);
+
+  });
+
+}
+
+async function loadContributions() {
+
+  try {
+
+    const response = await fetch("/api/contributions");
+
+    const data = await response.json();
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.error || "Unable to load contributions"
+      );
+
+    }
+
+    if (!Array.isArray(data.weeks)) {
+
+      throw new Error("Invalid contribution data");
+
+    }
+
+    document.getElementById("total").textContent =
+      data.totalContributions.toLocaleString()
+      + " contributions in the last year";
+
+    document.getElementById("yearTotal").textContent =
+      data.totalContributions.toLocaleString();
+
+    document.getElementById("bestDay").textContent =
+      data.busiestDay;
+
+    document.getElementById("longest").textContent =
+      data.longestStreak + "d";
+
+    document.getElementById("current").textContent =
+      data.currentStreak + "d";
+
+    if (data.avatarUrl) {
+
+      document.getElementById("avatar").src =
+        data.avatarUrl;
+
+    }
+
+    document.getElementById("updated").textContent =
+      "Source: GitHub API · Updated: "
+      + new Date(data.updatedAt).toLocaleString();
+
+    const maximum = Math.max(
+      1,
+      data.busiestDay
+    );
+
+    render2D(data.weeks, maximum);
+
+    try {
+
+      await init3D(data.weeks, maximum);
+
+      status.textContent = "";
+
+      showMode("3d");
+
+    } catch (error) {
+
+      console.warn("3D unavailable:", error);
+
+      status.textContent =
+        "3D unavailable. Showing real GitHub data in 2D.";
+
+      document.getElementById("btn3d").disabled = true;
+
+      showMode("2d");
+
+    }
+
+  } catch (error) {
+
+    status.textContent =
+      "GitHub activity unavailable: " + error.message;
+
+    graph3d.hidden = true;
+    graph2d.hidden = true;
+
+    console.error(error);
+
+  }
+
+}
+
+loadContributions();
 
 </script>
 
 </body>
 </html>
+
