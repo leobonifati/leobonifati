@@ -1,0 +1,28 @@
+# Changelog
+
+Todos los cambios notables del sitio LEOBONIFATI se documentan en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
+y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-25
+
+### Added
+
+- Catálogo actualizado con **Duskbolt v1.0.0** y **Obsidian: The Last Run v4.2.0**, con portadas reales, versión visible, estado y botones **Play Game**.
+- Portadas optimizadas en `assets/duskbolt-cover.webp` y `assets/obsidian-cover.webp`.
+- `CHANGELOG.md`, `.gitignore` y versión del sitio en el pie.
+
+### Changed
+
+- Reemplazo de la tarjeta “Black Panther” por “Obsidian: The Last Run”.
+- Eliminación del enlace roto `auvryon.gamer.free`.
+- Los proyectos no publicados muestran **Coming Soon** sin URLs inventadas.
+
+### Preserved
+
+- Actividad real de GitHub, gráfico Three.js, selector 2D/3D y estadísticas.
+- API serverless `/api/contributions` y variables de entorno de Vercel.
+- Identidad visual, filtros, responsive y enlaces sin repositorios privados.

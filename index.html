@@ -387,16 +387,33 @@ section {
 }
 
 .project-cover {
-  height: 140px;
+  height: 165px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 55px;
+  overflow: hidden;
   background: radial-gradient(
     ellipse at center,
     var(--cover-color),
     #111 80%
   );
+}
+
+.project-cover.has-image {
+  background: #0d0d10;
+}
+
+.project-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s;
+}
+
+.card:hover .project-cover img {
+  transform: scale(1.04);
 }
 
 .card-content {
@@ -420,6 +437,24 @@ section {
 
 .project-status.online {
   color: var(--green);
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-version {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid #a78bfa55;
+  background: #a78bfa10;
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .tags {
@@ -786,7 +821,7 @@ footer {
 
     <span>
       © <span id="year"></span> Leonardo Bonifati
-      · Buenos Aires, Argentina
+      · Buenos Aires, Argentina · v1.0.0
     </span>
 
     <a href="#about">Back to top ↑</a>
@@ -805,15 +840,33 @@ footer {
 const projects = [
 
   {
-    name: "Black Panther",
+    name: "Duskbolt",
+    category: "Games",
+    icon: "🏁",
+    color: "#b91c1c",
+    description:
+      "Outrun the sunrise. Stay in shadow. A vampire survival drive through a neon desert at full speed.",
+    tags: ["Three.js r180", "WebGL2", "Web Audio", "Offline"],
+    version: "v1.0.0",
+    live: "https://duskbolt.vercel.app/",
+    source: "",
+    cover: "assets/duskbolt-cover.webp",
+    coverAlt: "Duskbolt — pantalla de inicio con el auto rojo en el desierto"
+  },
+
+  {
+    name: "Obsidian: The Last Run",
     category: "Games",
     icon: "🐆",
     color: "#755121",
     description:
-      "An immersive 3D action game featuring dynamic obstacles and real-time audio.",
-    tags: ["Three.js", "WebGL2", "Web Audio"],
-    live: "https://auvryon.gamer.free/juegos/obsidian-the-last-run/index.html?v=1797976992",
-    source: ""
+      "A 3D action and survival run as a black panther through a hostile desert, preserving the V4.2 edition.",
+    tags: ["Three.js r170", "WebGL2", "Web Audio", "Offline"],
+    version: "v4.2.0",
+    live: "https://obsidian-the-last-run.vercel.app/",
+    source: "",
+    cover: "assets/obsidian-cover.webp",
+    coverAlt: "Obsidian: The Last Run — portada con la pantera negra"
   },
 
   {
@@ -824,8 +877,11 @@ const projects = [
     description:
       "An interactive boat racing experience with dynamic water and ocean environments.",
     tags: ["WebGL2", "Water Shaders", "Physics"],
+    version: "",
     live: "",
-    source: ""
+    source: "",
+    cover: "",
+    coverAlt: ""
   },
 
   {
@@ -836,8 +892,11 @@ const projects = [
     description:
       "A local AI-powered video creation platform for automated visual storytelling.",
     tags: ["Python", "FastAPI", "FFmpeg"],
+    version: "",
     live: "",
-    source: ""
+    source: "",
+    cover: "",
+    coverAlt: ""
   },
 
   {
@@ -848,8 +907,11 @@ const projects = [
     description:
       "Experiments with local language models and autonomous AI agents.",
     tags: ["LLM", "Python", "AI Agents"],
+    version: "",
     live: "",
-    source: ""
+    source: "",
+    cover: "",
+    coverAlt: ""
   },
 
   {
@@ -860,8 +922,11 @@ const projects = [
     description:
       "Infrastructure automation and multicloud technology experiments.",
     tags: ["Ansible", "Linux", "DevOps"],
+    version: "",
     live: "",
-    source: ""
+    source: "",
+    cover: "",
+    coverAlt: ""
   }
 
 ];
@@ -888,15 +953,24 @@ function renderProjects(filter = "All") {
 
     card.innerHTML = `
 
-      <div class="project-cover"
+      <div class="project-cover ${project.cover ? "has-image" : ""}"
            style="--cover-color:${project.color}">
-        ${project.icon}
+        ${project.cover
+          ? `<img src="${project.cover}" alt="${project.coverAlt || project.name}" loading="lazy" decoding="async">`
+          : project.icon
+        }
       </div>
 
       <div class="card-content">
 
-        <div class="project-status ${project.live ? "online" : ""}">
-          ${project.live ? "● Available online" : "○ Not deployed"}
+        <div class="project-meta">
+          <div class="project-status ${project.live ? "online" : ""}">
+            ${project.live ? "● Available online" : "○ Coming Soon"}
+          </div>
+          ${project.version
+            ? `<span class="project-version">${project.version}</span>`
+            : ""
+          }
         </div>
 
         <h3>${project.name}</h3>
@@ -919,7 +993,7 @@ function renderProjects(filter = "All") {
                  ${action} ↗
                </a>`
             : `<button class="btn disabled" disabled>
-                 Not available yet
+                 Coming Soon
                </button>`
           }
 
