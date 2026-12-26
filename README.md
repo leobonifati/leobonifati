@@ -1,5 +1,3 @@
-<img src="assets/horizon.svg" alt="desert horizon" width="100%">
-
 <a href="https://leobonifati.vercel.app/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/terminal-light.svg">
