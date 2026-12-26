@@ -16,6 +16,7 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 ### Changed
 
 - Catálogo actualizado con **Explode-Links v1.1.0**: descripción ES/EN, tags (Offline, MIT) y versión visible; la app ahora es 100% offline con licencia MIT.
+- Catálogo actualizado con **rapidbox-flows v1.1.0**: descripción ES/EN, tags (3D Views) y versión visible; rotación interactiva de vistas 3D.
 - Versión del sitio actualizada a **v1.3.1** en el pie.
 
 ## [1.3.0] - 2026-12-25
