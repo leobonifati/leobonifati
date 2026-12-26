@@ -7,9 +7,16 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-25
+
+### Added
+
+- `vercel.json` con `ignoreCommand` para omitir deployments de Vercel en los commits `chore: redraw profile` del workflow de perfil.
+
 ### Changed
 
-- Agregado `vercel.json` con `ignoreCommand` para omitir deployments de Vercel en los commits `chore: redraw profile` del workflow de perfil.
+- Catálogo actualizado con **Explode-Links v1.1.0**: descripción ES/EN, tags (Offline, MIT) y versión visible; la app ahora es 100% offline con licencia MIT.
+- Versión del sitio actualizada a **v1.3.1** en el pie.
 
 ## [1.3.0] - 2026-12-25
 
