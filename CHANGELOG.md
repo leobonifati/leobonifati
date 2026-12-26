@@ -7,6 +7,10 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Changed
+
+- Agregado `vercel.json` con `ignoreCommand` para omitir deployments de Vercel en los commits `chore: redraw profile` del workflow de perfil.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added
