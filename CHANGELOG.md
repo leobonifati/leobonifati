@@ -7,6 +7,18 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-27
+
+### Added
+
+- Enlaces sociales en **Let's connect** con iconos para GitHub, X, Buy Me a Coffee y Pixabay.
+- Iconos de redes y apoyo también visibles en el pie del sitio.
+
+### Changed
+
+- Enlaces actualizados: X → https://x.com/leobonifati, Buy Me a Coffee → https://buymeacoffee.com/leobonifati y Pixabay → https://pixabay.com/users/leobonifati-41857870/.
+- Versión del sitio actualizada a **v1.4.0** en el pie.
+
 ## [1.3.1] - 2026-12-25
 
 ### Added

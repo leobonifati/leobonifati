@@ -8,4 +8,4 @@
   <a href="https://buymeacoffee.com/leobonifati"><img src="assets/support/bmc-button.png" alt="Buy me a coffee" height="44"></a>
 </p>
 
-<p align="center"><sub><a href="https://leobonifati.vercel.app/">leobonifati.vercel.app</a> · <a href="https://x.com/auvryon">x.com/auvryon</a></sub></p>
+<p align="center"><sub><a href="https://leobonifati.vercel.app/">leobonifati.vercel.app</a> · <a href="https://x.com/leobonifati">x.com/auvryon</a></sub></p>
