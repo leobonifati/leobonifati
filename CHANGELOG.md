@@ -7,6 +7,16 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2027-01-01
+
+### Added
+
+- Nuevo proyecto **Master Zombie v1.0.0** en la categoría Games, con portada real `assets/masterzombie-cover.webp` (960×540), descripción ES/EN, estado **Available online** y botón **Play Game** → https://masterzombie.vercel.app/.
+
+### Changed
+
+- Versión del sitio actualizada a **v1.5.0** en el pie.
+
 ## [1.4.0] - 2026-12-27
 
 ### Added
