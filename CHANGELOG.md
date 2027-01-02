@@ -15,6 +15,13 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 - Enlace visible de X en el README de perfil: `x.com/auvryon` → `x.com/leobonifati`.
 
+## [1.6.1] - 2027-01-02
+
+### Fixed
+
+- Tarjeta de **Obsidian: The Last Run**: versión `v4.2.0` → `v5.0.0` y descripción ES/EN de la V5, que es la publicada.
+- Versión del sitio actualizada a **v1.6.1** en el pie.
+
 ## [1.6.0] - 2027-01-02
 
 ### Added
