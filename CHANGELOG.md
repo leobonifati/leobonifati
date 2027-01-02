@@ -7,6 +7,14 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Added
+
+- Botones SVG para el sitio (`leobonifati.vercel.app`) y X (`@leobonifati`) en el README de perfil, con el mismo tamaño y formato que Buy Me a Coffee (`assets/support/website-button.svg`, `assets/support/x-button.svg`).
+
+### Fixed
+
+- Enlace visible de X en el README de perfil: `x.com/auvryon` → `x.com/leobonifati`.
+
 ## [1.5.0] - 2027-01-01
 
 ### Added
