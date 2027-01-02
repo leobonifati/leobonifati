@@ -15,6 +15,16 @@ y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 - Enlace visible de X en el README de perfil: `x.com/auvryon` → `x.com/leobonifati`.
 
+## [1.6.0] - 2027-01-02
+
+### Added
+
+- Nuevo proyecto **SpanStrike v1.3.0** en la categoría Games, con portada real `assets/spanstrike-cover.webp` (960×540), descripción ES/EN, estado **Available online** y botón **Play Game** → https://spanstrike.vercel.app/.
+
+### Changed
+
+- Versión del sitio actualizada a **v1.6.0** en el pie.
+
 ## [1.5.0] - 2027-01-01
 
 ### Added
